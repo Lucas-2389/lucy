@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Panel Admin Andino - Mama Lucy</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#C0522D",
+            "secondary": "#E8A33D",
+            "success": "#4F7A3A",
+            "surface": "#FBF5EC",
+            "surface-variant": "#F3EADB",
+            "on-surface": "#3B2A20",
+            "on-surface-variant": "#6B5344",
+            "background-light": "#FBF5EC",
+            "background-dark": "#1f1613",
+            "primary-container": "#E8A33D",
+            "on-primary-container": "#3B2A20",
+          },
+          fontFamily: {
+            "display": ["Playfair Display", "serif"],
+            "body": ["Inter", "sans-serif"],
+            "headline": ["Playfair Display", "serif"],
+            "label": ["Inter", "sans-serif"],
+          },
+          borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .inca-pattern {
+      background-image: radial-gradient(#E8A33D 0.75px, transparent 0.75px), radial-gradient(#3B2A20 0.75px, #FBF5EC 0.75px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+    }
+    .inca-border-top {
+      position: relative;
+    }
+    .inca-border-top::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(45deg, #C0522D, #C0522D 10px, #E8A33D 10px, #E8A33D 20px);
+      border-top-left-radius: 1rem;
+      border-top-right-radius: 1rem;
+    }
+  </style>
+</head>
+<body class="bg-[#FBF5EC] text-[#3B2A20] font-body h-full flex overflow-hidden">
+<!-- Sidebar Fijo -->
+<aside class="w-72 bg-[#C0522D] text-[#FBF5EC] flex flex-col justify-between relative shadow-xl z-30 border-r-4 border-[#E8A33D]">
+<!-- Franja vertical tocapus -->
+<div class="absolute right-0 top-0 bottom-0 w-2 bg-gradient-to-b from-[#E8A33D] via-[#4F7A3A] to-[#E8A33D] opacity-80"></div>
+<div>
+<!-- Header Sidebar con Chakana -->
+<div class="p-6 flex flex-col items-center border-b border-[#E8A33D]/30">
+<div class="w-12 h-12 bg-[#E8A33D] rounded-xl flex items-center justify-center text-[#3B2A20] shadow-md mb-3 transform rotate-45">
+<span class="material-symbols-outlined transform -rotate-45 text-2xl" style="font-variation-settings: 'FILL' 1;">change_history</span>
+</div>
+<h1 class="font-display text-2xl font-bold tracking-wide text-center">Mama Lucy</h1>
+<p class="text-xs text-[#E8A33D] font-medium tracking-widest uppercase mt-1">Panel Admin Andino</p>
+</div>
+<!-- Menú de Navegación -->
+<nav class="p-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#E8A33D] text-[#3B2A20] font-semibold shadow-inner transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span>Carta</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 text-[#FBF5EC] transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl">wb_sunny</span>
+<span>Menú del día</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 text-[#FBF5EC] transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl">groups</span>
+<span>Personal y roles</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 text-[#FBF5EC] transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl">pets</span>
+<span>Visitas y descuentos</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 text-[#FBF5EC] transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl">stairs</span>
+<span>Mesas</span>
+</a>
+</nav>
+</div>
+<!-- Perfil de usuario inferior -->
+<div class="p-4 border-t border-[#E8A33D]/30 bg-black/10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-[#E8A33D] text-[#3B2A20] flex items-center justify-center font-bold">
+          AD
+        </div>
+<div>
+<p class="text-sm font-semibold">Admin Qosqo</p>
+<p class="text-xs text-[#E8A33D]">Restaurante Central</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Contenedor Principal -->
+<div class="flex-1 flex flex-col h-full overflow-y-auto">
+<!-- Cabecera Superior con Ilustración de Andenes -->
+<header class="relative bg-[#3B2A20] text-[#FBF5EC] px-8 py-6 shadow-md overflow-hidden">
+<!-- Fondo decorativo tipo andenes andinos -->
+<div class="absolute inset-0 opacity-15 bg-cover bg-center pointer-events-none" data-alt="Una ilustración artística digital de andenes agrícolas incas escalonados en terrazas sobre montañas andinas bajo un brillante sol Inti, con una paleta cálida de terracota, amarillo y verde en un estilo vectorial moderno limpio." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAr5QZELbhkLaFGOLuBArbtLf9DazpqJLaoyeHUg0fvgjSX4KDRxCzfOXNIMUrlBNg2Y7rIj4k046kuvlhA31PBO_cGJcnEVqZn5ngzWY-KV6ebVelX_GvQbASddlkcR_UIhx3U-PyUIClsJXo59ExeO3UwsEPM7hYGeOKMDgbtC9c9vWtJE99LPwlmQcZKP993RAPrKUwA6gv4kMBFeuWkusy3V4riecUIKRk1p9_wNNO6pD1YsY-_7wtGAC4_Dn4')"></div>
+<div class="relative z-10 flex justify-between items-center">
+<div>
+<span class="inline-block px-3 py-1 bg-[#E8A33D] text-[#3B2A20] text-xs font-bold rounded-full mb-2 uppercase tracking-wider">Gestión Activa</span>
+<h2 class="font-display text-3xl font-extrabold text-[#FBF5EC]">Gestión de la carta</h2>
+<p class="text-sm text-[#E8A33D] mt-1 font-medium">Sábado, 24 de Octubre | Hora local: 12:45 PM - Buen provecho</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="bg-[#FBF5EC]/10 backdrop-blur-md px-4 py-2 rounded-xl border border-[#E8A33D]/30 flex items-center gap-3">
+<span class="material-symbols-outlined text-[#E8A33D]">notifications</span>
+<span class="text-sm font-semibold">3 alertas de cocina</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Contenido del Dashboard -->
+<main class="flex-1 p-8 grid grid-cols-1 xl:grid-cols-3 gap-8 overflow-y-auto">
+<!-- Columna Principal de Métricas y Tabla (2 Columnas en xl) -->
+<div class="xl:col-span-2 space-y-8">
+<!-- Cuatro Tarjetas de Métricas -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Métrica 1 -->
+<div class="bg-white p-5 rounded-xl shadow-sm border border-[#3B2A20]/10 inca-border-top">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold uppercase tracking-wider text-[#6B5344]">Pedidos hoy</span>
+<span class="material-symbols-outlined text-[#C0522D] bg-[#C0522D]/10 p-2 rounded-lg">receipt_long</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-extrabold font-display text-[#3B2A20]">86</h3>
+<span class="text-xs text-[#4F7A3A] font-semibold flex items-center">+12%</span>
+</div>
+</div>
+<!-- Métrica 2 -->
+<div class="bg-white p-5 rounded-xl shadow-sm border border-[#3B2A20]/10 inca-border-top">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold uppercase tracking-wider text-[#6B5344]">Clientes frecuentes</span>
+<span class="material-symbols-outlined text-[#C0522D] bg-[#C0522D]/10 p-2 rounded-lg">groups</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-extrabold font-display text-[#3B2A20]">142</h3>
+<span class="text-xs text-[#4F7A3A] font-semibold flex items-center">+5%</span>
+</div>
+</div>
+<!-- Métrica 3 -->
+<div class="bg-white p-5 rounded-xl shadow-sm border border-[#3B2A20]/10 inca-border-top">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold uppercase tracking-wider text-[#6B5344]">Descuentos este mes</span>
+<span class="material-symbols-outlined text-[#C0522D] bg-[#C0522D]/10 p-2 rounded-lg">local_offer</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-extrabold font-display text-[#3B2A20]">23</h3>
+<span class="text-xs text-[#E8A33D] font-semibold">Activos</span>
+</div>
+</div>
+<!-- Métrica 4 -->
+<div class="bg-white p-5 rounded-xl shadow-sm border border-[#3B2A20]/10 inca-border-top">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold uppercase tracking-wider text-[#6B5344]">Más pedido</span>
+<span class="material-symbols-outlined text-[#C0522D] bg-[#C0522D]/10 p-2 rounded-lg">restaurant</span>
+</div>
+<div>
+<h3 class="text-lg font-bold font-display text-[#3B2A20] truncate">Lomo saltado</h3>
+<span class="text-xs text-[#6B5344]">Top ventas criollas</span>
+</div>
+</div>
+</div>
+<!-- Sección de Gestión de la Carta -->
+<div class="bg-white rounded-xl shadow-sm border border-[#3B2A20]/10 p-6">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+<div>
+<h3 class="font-display text-xl font-bold text-[#3B2A20]">Platos y Especialidades</h3>
+<p class="text-xs text-[#6B5344]">Administra precios, categorías y disponibilidad en tiempo real.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 bg-[#C0522D] hover:bg-[#A94524] text-white rounded-xl font-semibold text-sm flex items-center gap-2 shadow-md transition-transform active:scale-95">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>+ Nuevo plato</span>
+</button>
+<button class="px-4 py-2 bg-[#E8A33D] hover:bg-[#D6922C] text-[#3B2A20] rounded-xl font-semibold text-sm flex items-center gap-2 shadow-md transition-transform active:scale-95">
+<span class="material-symbols-outlined text-lg">upload</span>
+<span>Subir foto</span>
+</button>
+</div>
+</div>
+<!-- Tabla detallada -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-[#3B2A20]/10 text-xs font-bold text-[#6B5344] uppercase tracking-wider">
+<th class="py-3 px-4">Plato</th>
+<th class="py-3 px-4">Precio (S/)</th>
+<th class="py-3 px-4">Categoría</th>
+<th class="py-3 px-4">Estado</th>
+<th class="py-3 px-4 text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#3B2A20]/5 text-sm">
+<!-- Fila 1 -->
+<tr class="hover:bg-[#FBF5EC]/50 transition-colors">
+<td class="py-3 px-4 font-semibold text-[#3B2A20] flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-cover bg-center shadow-sm" data-alt="Fotografía gastronómica profesional de Puca Picante peruano servido en plato artesanal de arcilla con papa, carne de cerdo y salsa colorida de ají panca, sobre una mesa de madera rústica con iluminación cálida suave." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAUBwgD-GFJ13H9FtJyGCCNuH9cQSVJDh3PLgoLFwAKl88RJcpot0_B3nc6pyFn785kp_GCYsdCj353HwsBfra50dHtuq_2VYCFwCYAz7zDsqrk61zmqU1nJ36JXmszBY9qcRsRA0FHYX6bY90Y1uv027acrncMP9ywmmGK_W4NOkRVNikpCmxIW935TZ1seOwNDbp9S2UyPeut0FMz9w2vCsoPL2saLTrQdhujqBOfDC4sF59pDVOCFbSscYj2q4U')"></div>
+<span>Puca picante</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center">
+<span class="text-xs mr-1 text-[#6B5344]">S/</span>
+<input class="w-20 px-2 py-1 border border-[#3B2A20]/20 rounded-lg font-semibold text-[#3B2A20] bg-white focus:ring-2 focus:ring-[#C0522D] focus:outline-none" type="text" value="18.00"/>
+</div>
+</td>
+<td class="py-3 px-4"><span class="px-2.5 py-1 bg-[#E8A33D]/20 text-[#3B2A20] rounded-full text-xs font-medium">Segundos</span></td>
+<td class="py-3 px-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4F7A3A]"></div>
+</label>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1.5 hover:bg-[#3B2A20]/10 rounded-lg text-[#6B5344] transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+</td>
+</tr>
+<!-- Fila 2 -->
+<tr class="hover:bg-[#FBF5EC]/50 transition-colors">
+<td class="py-3 px-4 font-semibold text-[#3B2A20] flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-cover bg-center shadow-sm" data-alt="Un plato humeante de Tallarín Saltado criollo peruano con carne jugosa salteada al wok, cebolla roja, tomate y culantro fresco, presentado con iluminación lateral cálida y textura apetitosa." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAgnJscv9Q_XuFqAYoJUY4n43J7hPPMuVunwrrjeao1o2HH1miX3viGjdb_iI4ATwVaoUMJcy1wnOWwA3AXdTIEdSdRhiL7GDvqQa_4nx2h9Yn3b50xFYuxFAIZffpUmiRQt8S0H8kCyh2pdj7nmzALnDcglKRMe6sBXaXnMf6J_FuEFHoblCdmgBZddP9x4BzOpIHketbaqHxYdQXapiY7YrcY3RgY1B9Rk3vHkEZ-DSpcPmRwVNVSH4Suy0rhZAg')"></div>
+<span>Tallarín saltado</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center">
+<span class="text-xs mr-1 text-[#6B5344]">S/</span>
+<input class="w-20 px-2 py-1 border border-[#3B2A20]/20 rounded-lg font-semibold text-[#3B2A20] bg-white focus:ring-2 focus:ring-[#C0522D] focus:outline-none" type="text" value="20.00"/>
+</div>
+</td>
+<td class="py-3 px-4"><span class="px-2.5 py-1 bg-[#E8A33D]/20 text-[#3B2A20] rounded-full text-xs font-medium">Segundos</span></td>
+<td class="py-3 px-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4F7A3A]"></div>
+</label>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1.5 hover:bg-[#3B2A20]/10 rounded-lg text-[#6B5344] transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+</td>
+</tr>
+<!-- Fila 3 -->
+<tr class="hover:bg-[#FBF5EC]/50 transition-colors">
+<td class="py-3 px-4 font-semibold text-[#3B2A20] flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-cover bg-center shadow-sm" data-alt="Un plato tradicional peruano de Lomo Saltado con jugosos trozos de carne flambeada, papas fritas doradas crujientes y arroz blanco graneado, bañado en salsa de soya y vinagre." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBcc6CTAbqss4xUfbpztHnFWS8EWWcrTsY8TTrVTYJF-8-1MkTaJmI0XbRrPpL5UxQcURuqAgVJQ55tLvO73gt6tGnWbuaJRygTmS0hLRH4z0bx2qVhWM216I4lPT9y_OB4z5TrhRQTFHbhFaxrH1Bm4dMM3IOZFfX76GEBc-7J0M39IQW2Kvz68_QD3VQozUbZVhOahWDNRAqf6sATUsy_n_2HlvoN3biyMR_R_0U62JTYxNSpvWJ-mV1ZJ1ggtWA')"></div>
+<span>Lomo saltado</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center">
+<span class="text-xs mr-1 text-[#6B5344]">S/</span>
+<input class="w-20 px-2 py-1 border border-[#3B2A20]/20 rounded-lg font-semibold text-[#3B2A20] bg-white focus:ring-2 focus:ring-[#C0522D] focus:outline-none" type="text" value="28.00"/>
+</div>
+</td>
+<td class="py-3 px-4"><span class="px-2.5 py-1 bg-[#E8A33D]/20 text-[#3B2A20] rounded-full text-xs font-medium">Segundos</span></td>
+<td class="py-3 px-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4F7A3A]"></div>
+</label>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1.5 hover:bg-[#3B2A20]/10 rounded-lg text-[#6B5344] transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+</td>
+</tr>
+<!-- Fila 4 -->
+<tr class="hover:bg-[#FBF5EC]/50 transition-colors opacity-75">
+<td class="py-3 px-4 font-semibold text-[#3B2A20] flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-cover bg-center shadow-sm" data-alt="Un plato humeante de Mondongo peruano o sota de panza con mote y hierbabuena fresca, servido en un tazón de barro tradicional con iluminación suave." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXW8gxqppxV8d59I2x3gthDyue7XwPoIxEVrapjchtz3GNovLrMHljrfN6J1PVFLQKRy8KtBpxVFYswuCA6-V_XrCcD_0eEQJMYxQVTPD2avE1ox-K8WyQwrYEQ-XzO0eX9VMxuAvlFHzdSrmwhSnb1tP4b_7ER5v9FJnHjFmt1EJ4hcmcTTW93biP42PAe70_7EMwyiJISE9UHGjS-rGjsliI8wl_iy4kn3g0HvEkmgotfEs8kqzWNGLco149izA')"></div>
+<span>Mondongo</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center">
+<span class="text-xs mr-1 text-[#6B5344]">S/</span>
+<input class="w-20 px-2 py-1 border border-[#3B2A20]/20 rounded-lg font-semibold text-[#3B2A20] bg-white focus:ring-2 focus:ring-[#C0522D] focus:outline-none" type="text" value="18.00"/>
+</div>
+</td>
+<td class="py-3 px-4"><span class="px-2.5 py-1 bg-[#C0522D]/10 text-[#C0522D] rounded-full text-xs font-medium">Caldos y sopas</span></td>
+<td class="py-3 px-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4F7A3A]"></div>
+</label>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1.5 hover:bg-[#3B2A20]/10 rounded-lg text-[#6B5344] transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+</td>
+</tr>
+<!-- Fila 5 -->
+<tr class="hover:bg-[#FBF5EC]/50 transition-colors">
+<td class="py-3 px-4 font-semibold text-[#3B2A20] flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-cover bg-center shadow-sm" data-alt="Un tazón tradicional peruano de Caldo de Gallina caliente y aromático con fideos gruesos, medio huevo duro, rodajas de cebollita china y una pieza tierna de gallina de corral." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCMnFaX20KNxRBub_Ir5nNU1H8vZEsm07__GwKrr3U5zDA-lp9l1A02GnHjDCJAoIYcbVrQd0VEt7J41zGzNxGFJeuSYgMwQvdSEb1DqL3DplGUkMJwEgfh23sfXspGuLvsIgcbY5R15co8m5bB25S0xXxLVDUa6jT4g5emU7gAYPe1vy9SAFWaSn7CKGba4ixHYafYaLsVpm6XulTbsCqoP_OY6WqD5a9m2OIT2fYv7PvQkG7vyUoDzLyZUThn7vo')"></div>
+<span>Caldo de gallina</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center">
+<span class="text-xs mr-1 text-[#6B5344]">S/</span>
+<input class="w-20 px-2 py-1 border border-[#3B2A20]/20 rounded-lg font-semibold text-[#3B2A20] bg-white focus:ring-2 focus:ring-[#C0522D] focus:outline-none" type="text" value="16.00"/>
+</div>
+</td>
+<td class="py-3 px-4"><span class="px-2.5 py-1 bg-[#C0522D]/10 text-[#C0522D] rounded-full text-xs font-medium">Caldos y sopas</span></td>
+<td class="py-3 px-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4F7A3A]"></div>
+</label>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1.5 hover:bg-[#3B2A20]/10 rounded-lg text-[#6B5344] transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+</td>
+</tr>
+<!-- Fila 6 -->
+<tr class="hover:bg-[#FBF5EC]/50 transition-colors">
+<td class="py-3 px-4 font-semibold text-[#3B2A20] flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-cover bg-center shadow-sm" data-alt="Un tazón humeante de Caldo de Cordero andino con trozos tiernos de carne de cordero, papas nativas, hierbabuena y un caldo concentrado aromático." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBdZSTg6uLSiBrPNX18Bz5im7xOyfE3u6_SWb7FxUebrvLuhbyZRFZvDPMTK2F7joTgKkBj-TfIUnLnbSFSdwoDPmWGMJ9uCiQrr3wmYgZBtrrRwPRQlesCDr6tYiHHASUS30tO4rAk0A2mn0JlQuqpsHpG1sXRBtztShpaQ0V3QyHEpL3Ki1AB8Zm0g1rXw9yZXIEKjozaru7EhAUf0CGKpWalOpABeaCfsG4N0EUQyyQaUXwWXYw54fbfamRgp7g')"></div>
+<span>Caldo de cordero</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center">
+<span class="text-xs mr-1 text-[#6B5344]">S/</span>
+<input class="w-20 px-2 py-1 border border-[#3B2A20]/20 rounded-lg font-semibold text-[#3B2A20] bg-white focus:ring-2 focus:ring-[#C0522D] focus:outline-none" type="text" value="18.00"/>
+</div>
+</td>
+<td class="py-3 px-4"><span class="px-2.5 py-1 bg-[#C0522D]/10 text-[#C0522D] rounded-full text-xs font-medium">Caldos y sopas</span></td>
+<td class="py-3 px-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4F7A3A]"></div>
+</label>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1.5 hover:bg-[#3B2A20]/10 rounded-lg text-[#6B5344] transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Columna Derecha: Últimas Validaciones -->
+<div class="space-y-6">
+<div class="bg-white rounded-xl shadow-sm border border-[#3B2A20]/10 p-6 inca-border-top">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-display text-lg font-bold text-[#3B2A20]">Últimas validaciones</h3>
+<span class="text-xs bg-[#E8A33D]/20 text-[#3B2A20] px-2.5 py-1 rounded-full font-semibold">En tiempo real</span>
+</div>
+<p class="text-xs text-[#6B5344] mb-4">Tarjetas QR escaneadas en salón por los clientes junto a sus mesas.</p>
+<div class="space-y-3">
+<!-- Validación 1 -->
+<div class="p-3.5 bg-[#FBF5EC] rounded-xl border border-[#3B2A20]/10 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-[#4F7A3A]/20 text-[#4F7A3A] flex items-center justify-center font-bold text-sm">
+                  QR
+                </div>
+<div>
+<p class="text-sm font-bold text-[#3B2A20]">Mesa 04 • Juan Pérez</p>
+<p class="text-xs text-[#6B5344]">12:40 PM • Mozo: Carlos</p>
+</div>
+</div>
+<span class="px-2.5 py-1 bg-[#4F7A3A] text-white text-xs font-bold rounded-lg shadow-sm">Sí (-10%)</span>
+</div>
+<!-- Validación 2 -->
+<div class="p-3.5 bg-[#FBF5EC] rounded-xl border border-[#3B2A20]/10 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-[#4F7A3A]/20 text-[#4F7A3A] flex items-center justify-center font-bold text-sm">
+                  QR
+                </div>
+<div>
+<p class="text-sm font-bold text-[#3B2A20]">Mesa 02 • María Silva</p>
+<p class="text-xs text-[#6B5344]">12:35 PM • Mozo: Luis</p>
+</div>
+</div>
+<span class="px-2.5 py-1 bg-[#4F7A3A] text-white text-xs font-bold rounded-lg shadow-sm">Sí (-15%)</span>
+</div>
+<!-- Validación 3 -->
+<div class="p-3.5 bg-[#FBF5EC] rounded-xl border border-[#3B2A20]/10 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold text-sm">
+                  QR
+                </div>
+<div>
+<p class="text-sm font-bold text-[#3B2A20]">Mesa 08 • Pedro Rojas</p>
+<p class="text-xs text-[#6B5344]">12:28 PM • Mozo: Carlos</p>
+</div>
+</div>
+<span class="px-2.5 py-1 bg-gray-400 text-white text-xs font-bold rounded-lg shadow-sm">No</span>
+</div>
+<!-- Validación 4 -->
+<div class="p-3.5 bg-[#FBF5EC] rounded-xl border border-[#3B2A20]/10 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-[#4F7A3A]/20 text-[#4F7A3A] flex items-center justify-center font-bold text-sm">
+                  QR
+                </div>
+<div>
+<p class="text-sm font-bold text-[#3B2A20]">Mesa 01 • Ana Torres</p>
+<p class="text-xs text-[#6B5344]">12:15 PM • Mozo: Sofía</p>
+</div>
+</div>
+<span class="px-2.5 py-1 bg-[#4F7A3A] text-white text-xs font-bold rounded-lg shadow-sm">Sí (-10%)</span>
+</div>
+<!-- Validación 5 -->
+<div class="p-3.5 bg-[#FBF5EC] rounded-xl border border-[#3B2A20]/10 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold text-sm">
+                  QR
+                </div>
+<div>
+<p class="text-sm font-bold text-[#3B2A20]">Mesa 06 • Jorge Quispe</p>
+<p class="text-xs text-[#6B5344]">12:10 PM • Mozo: Luis</p>
+</div>
+</div>
+<span class="px-2.5 py-1 bg-gray-400 text-white text-xs font-bold rounded-lg shadow-sm">No</span>
+</div>
+</div>
+<button class="w-full mt-4 py-2.5 bg-[#3B2A20]/5 hover:bg-[#3B2A20]/10 text-[#3B2A20] text-xs font-bold uppercase tracking-wider rounded-xl transition-colors">
+            Ver todas las validaciones
+          </button>
+</div>
+<!-- Banner Promocional Andino -->
+<div class="bg-[#C0522D] text-white p-6 rounded-xl shadow-md relative overflow-hidden">
+<div class="absolute right-0 bottom-0 opacity-10 transform translate-x-4 translate-y-4">
+<span class="material-symbols-outlined text-9xl">eco</span>
+</div>
+<h4 class="font-display text-lg font-bold mb-2">Menú del Día Andino</h4>
+<p class="text-xs text-[#FBF5EC]/90 mb-4">Actualiza los platos de entrada y segundo antes de las 11:30 AM para sincronizar la app móvil.</p>
+<button class="px-4 py-2 bg-[#E8A33D] hover:bg-[#D6922C] text-[#3B2A20] font-bold rounded-xl text-xs shadow-sm transition-transform active:scale-95">
+            Configurar Menú del Día
+          </button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

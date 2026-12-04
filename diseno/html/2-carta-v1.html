@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mama Lucy - Carta Inca</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#C0522D",
+            secondary: "#E8A33D",
+            success: "#4F7A3A",
+            surface: "#FBF5EC",
+            "on-surface": "#3B2A20",
+            "on-surface-variant": "#7A6455",
+            "surface-variant": "#F2E8DC",
+            "primary-container": "#F5DCD3",
+            "on-primary-container": "#5A2413",
+            stoneWall: "#EFE6D8",
+          },
+          fontFamily: {
+            display: ["Playfair Display", "serif"],
+            body: ["Inter", "sans-serif"],
+            headline: ["Playfair Display", "serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0.5rem",
+            lg: "1rem",
+            xl: "1.5rem",
+            full: "9999px"
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Custom Inca geometric patterns using CSS gradients */
+    .inca-border-pattern {
+      background: linear-gradient(135deg, #C0522D 25%, transparent 25%) -10px 0,
+                  linear-gradient(225deg, #C0522D 25%, transparent 25%) -10px 0,
+                  linear-gradient(315deg, #C0522D 25%, transparent 25%),
+                  linear-gradient(45deg, #C0522D 25%, transparent 25%);
+      background-size: 20px 20px;
+      background-color: #FBF5EC;
+    }
+    .tocapus-strip {
+      background: linear-gradient(90deg, #C0522D 0%, #C0522D 25%, #E8A33D 25%, #E8A33D 50%, #4F7A3A 50%, #4F7A3A 75%, #3B2A20 75%, #3B2A20 100%);
+      background-size: 40px 100%;
+    }
+    .trapezoid-img {
+      clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+    }
+    .step-corner {
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    }
+    body {
+      background-color: #FBF5EC;
+      color: #3B2A20;
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="h-full bg-surface text-on-surface antialiased flex justify-center">
+<div class="w-full max-w-md min-h-screen bg-surface shadow-2xl flex flex-col relative pb-28">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface shadow-sm flex justify-between items-center px-4 py-3">
+<div class="flex items-center space-x-3">
+<button class="text-primary hover:bg-surface-variant p-2 rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">restaurant</span>
+</button>
+<span class="font-headline text-2xl font-bold text-primary">Mama Lucy</span>
+</div>
+<div class="flex items-center space-x-2">
+<button aria-label="Bolsa de compras" class="text-on-surface hover:bg-surface-variant p-2 rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+</div>
+</header>
+<!-- Inca Header Hero Section -->
+<div class="relative bg-surface-variant border-b-4 border-primary overflow-hidden">
+<!-- Background Graphic representation of mountains & terraces -->
+<div class="absolute inset-0 opacity-15 pointer-events-none flex flex-col justify-end">
+<div class="w-full h-32 bg-cover bg-center" data-alt="Stylized ancient Inca agricultural terraces carved into green Andean mountains under a bright golden sun, traditional Peruvian folk art vector style with earthy tones of terracotta and brown." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAlMmVf0xsMi9zeb7LHNbbWN9yizTmcsWL0XmeJbGs4UU220GBK4vaIJ-c1dhsb3faPmir57pEAg4Ic4jrFdCMbT2H0K6f2pSrISi6XGeSAbf7p7v66z4Ah1NL2_u7xuldYPlXMk6LyH51uD7dhvBxUx5G2jCJOFh7X7oiRFucYJLKKhz2wpIa-0nMsfqbYg3l3y9M3mH1Mztl1Ob7YfcYBDg4Ckc1Ofw3Cffu2h83oGZdt0kHeBkQfDhhCF9tfuOs')"></div>
+</div>
+<div class="relative px-5 py-6 flex flex-col items-center text-center">
+<!-- Golden Inti & Usnu Motif -->
+<div class="flex items-center justify-center mb-2 space-x-2">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">wb_sunny</span>
+<div class="w-12 h-12 rounded-full border-2 border-secondary flex items-center justify-center bg-surface shadow-inner">
+<span class="material-symbols-outlined text-primary text-2xl">mountain_flag</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">history_edu</span>
+</div>
+<h1 class="font-headline text-3xl font-extrabold text-primary tracking-wide mb-1">Cusco Ancestral</h1>
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest mb-4">Sabor y Tradición Peruana</p>
+<!-- Tocapus Strip -->
+<div class="w-full h-3 tocapus-strip rounded-full shadow-sm mt-1"></div>
+</div>
+</div>
+<!-- Main Content Area -->
+<main class="flex-1 px-4 py-6 space-y-6">
+<!-- Banner Destacado: Menú del día -->
+<section class="relative bg-primary-container border-2 border-primary rounded-xl p-5 shadow-md overflow-hidden">
+<!-- Decorative Ayacucho textile motif simulation -->
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-secondary opacity-20 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="inline-flex items-center space-x-1.5 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full step-corner">
+<span class="material-symbols-outlined text-sm">stars</span>
+<span>DESTACADO DEL DÍA</span>
+</div>
+<span class="font-headline font-bold text-lg text-primary">S/ 15.00</span>
+</div>
+<h2 class="font-headline text-xl font-bold text-on-primary-container mb-2">Menú del día Inka</h2>
+<p class="text-sm text-on-primary-container opacity-90 mb-4 leading-relaxed">
+          Entrada + Segundo + Refresco tradicional preparado con ingredientes orgánicos de los Andes.
+        </p>
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-2.5 px-4 rounded-xl shadow transition-all active:scale-95 flex items-center justify-center space-x-2">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+<span>Elegir Menú del Día</span>
+</button>
+</section>
+<!-- Chakana Separator -->
+<div class="flex items-center justify-center space-x-4 my-2">
+<div class="h-px bg-on-surface-variant/30 flex-1"></div>
+<span class="material-symbols-outlined text-primary text-xl">widgets</span>
+<div class="h-px bg-on-surface-variant/30 flex-1"></div>
+</div>
+<!-- Chips de navegación de categorías -->
+<div class="flex space-x-2 overflow-x-auto pb-2 scrollbar-none">
+<button class="bg-primary text-white font-semibold text-xs px-4 py-2 step-corner shadow-sm whitespace-nowrap">
+          Menú del día
+        </button>
+<button class="bg-surface-variant hover:bg-primary/10 text-on-surface font-medium text-xs px-4 py-2 step-corner transition-colors whitespace-nowrap">
+          Segundos
+        </button>
+<button class="bg-surface-variant hover:bg-primary/10 text-on-surface font-medium text-xs px-4 py-2 step-corner transition-colors whitespace-nowrap">
+          Caldos y sopas
+        </button>
+<button class="bg-surface-variant hover:bg-primary/10 text-on-surface font-medium text-xs px-4 py-2 step-corner transition-colors whitespace-nowrap">
+          Bebidas
+        </button>
+</div>
+<!-- Lista de Platos (Bento / Grid asimétrico) -->
+<div class="grid grid-cols-1 gap-4">
+<!-- Plato 1: Puca picante -->
+<div class="bg-surface-variant border-2 border-secondary rounded-xl p-3 shadow-sm flex items-center space-x-4">
+<div class="w-24 h-24 flex-shrink-0 bg-stoneWall overflow-hidden trapezoid-img shadow-inner">
+<div class="w-full h-full bg-cover bg-center" data-alt="A vibrant plate of traditional Peruvian Puca Picante featuring spicy red potato stew infused with beetroot, served with tender pork chunks and white rice, garnished with fresh herbs, shot from a top-down angle with warm restaurant lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAS0uySB1me5Z2Wn_5bLpVLudR63CMTHWEfCrvZ0ZBIiFapDSSI9MHJVbBtHm-ocO2Q8Mj7kgDBigFeFZHvJpaZgi8CcaI7uPxChvQG5sgG8OOKB5IqZJtst-m0h0Eq3k1cS2E4_sDrNrFMe1nE04d2Uw6gFLkM9XPL5MbWienOHClhZ2tOua6MFBc1_a21MtDMwK7Sbki5vMRHVZive50Xwmv2fBVybb-kL4ru8tTDnr0bA5sXiCvrCXg6Qozq5bk')"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline font-bold text-base text-on-surface truncate">Puca picante</h3>
+<span class="text-primary font-bold text-sm">S/ 18.00</span>
+</div>
+<p class="text-xs text-on-surface-variant line-clamp-2 mb-2">Guiso tradicional ayacuchano a base de papa, maní y betarraga con trozos de cerdo.</p>
+<span class="inline-block bg-success/20 text-success text-[10px] font-bold px-2 py-0.5 rounded-full">Disponible</span>
+</div>
+</div>
+<!-- Plato 2: Tallarín saltado -->
+<div class="bg-surface-variant border-2 border-secondary rounded-xl p-3 shadow-sm flex items-center space-x-4">
+<div class="w-24 h-24 flex-shrink-0 bg-stoneWall overflow-hidden trapezoid-img shadow-inner">
+<div class="w-full h-full bg-cover bg-center" data-alt="A steaming portion of Peruvian Tallarin Saltado with stir-fried beef noodles, red onions, tomatoes, and green scallions tossed in a wok with soy sauce, presented on a rustic ceramic dish with dramatic warm lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA-aF1jkxtIuAW44afTBt9yYMlGEOqmxdFu58mGeCCqJgBMydIZXf8XItQ2rACgHRNQvfFkz-13sXR-KWSroaNBAnasD67m45zNSo3GGcKPfztoT8ecAaf_bbcw-wRnT4YvZqx809DFuSEbMnX3XWOZpH4qIsBIa4ylmNhftWsZmiWksRLDvVM2fEKzQOj8IzMbHhsANya6cEmXyKHAidji2vzqQ4xSC_gBaKlATjeBDNAaTWW6dXshcox-POI6hvM')"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline font-bold text-base text-on-surface truncate">Tallarín saltado</h3>
+<span class="text-primary font-bold text-sm">S/ 20.00</span>
+</div>
+<p class="text-xs text-on-surface-variant line-clamp-2 mb-2">Fideos saltados al wok con verduras frescas, carne tierna y un toque oriental-criollo.</p>
+<span class="inline-block bg-success/20 text-success text-[10px] font-bold px-2 py-0.5 rounded-full">Disponible</span>
+</div>
+</div>
+<!-- Plato 3: Lomo saltado -->
+<div class="bg-surface-variant border-2 border-secondary rounded-xl p-3 shadow-sm flex items-center space-x-4">
+<div class="w-24 h-24 flex-shrink-0 bg-stoneWall overflow-hidden trapezoid-img shadow-inner">
+<div class="w-full h-full bg-cover bg-center" data-alt="Classic Peruvian Lomo Saltado featuring juicy strips of beef tenderloin flash-fried with red onions and tomatoes, served alongside golden french fries and fluffy white rice, captured with mouth-watering food photography lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCMLbMViWAS5JuRd83hlCmpMrW3p1sTmWNK2onUKqas2_lRIEz_X4FH44YB3jBLVyPZdFXkaYTM8CJ6NfpgHbib5_Z2QQE1YmhKbnQhE2qbWxAkn53TVT8rGOIkQTJxq8EDsTCHbqBjIIug2s9S0R-AuhYwOEKCJ19AeeSCHv8nRJfgOjNRPFJyUa0LFNu49uu8xtR31zqVcXpQ_F0cAadGs12nXw10gp2ITVmIVQd6QNjMGbVFfHWgllgZ5NoSuo8')"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline font-bold text-base text-on-surface truncate">Lomo saltado</h3>
+<span class="text-primary font-bold text-sm">S/ 28.00</span>
+</div>
+<p class="text-xs text-on-surface-variant line-clamp-2 mb-2">Jugosos trozos de lomo fino flambeados al wok, papas doradas crujientes y arroz.</p>
+<span class="inline-block bg-success/20 text-success text-[10px] font-bold px-2 py-0.5 rounded-full">Disponible</span>
+</div>
+</div>
+<!-- Plato 4: Mondongo (Agotado) -->
+<div class="bg-surface-variant/60 border-2 border-stone-300 rounded-xl p-3 shadow-sm flex items-center space-x-4 opacity-75 grayscale">
+<div class="w-24 h-24 flex-shrink-0 bg-stoneWall overflow-hidden trapezoid-img shadow-inner">
+<div class="w-full h-full bg-cover bg-center" data-alt="Traditional Peruvian Mondongo soup served in an earthenware bowl with tripe, hominy corn, and mint leaves, shown in soft neutral lighting with a slightly faded rustic mood." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQkznCvXJK9RbMkGZ5fB1GJX1oGxAw_VzZPXmohR5ik9edcHQsLScfz_0kJhBHEu4J1aDJOhdghx1bmNZSpqJPf5i5NZf9-VyQGUGjlEjpJaZZ-6jxdWGITAnatTodsyrSruI78uddSM0VnlZHSanoHLBrhLupG1h89ZIG3bOrzvB5XaNIsCcIvHVWG_1wpsj4JCQX6t--42mnyDbPRlccoV1Bd7IUIrqawaayeawNT_nUex1FWsXvPPLjsieDVDA')"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline font-bold text-base text-stone-500 truncate">Mondongo</h3>
+<span class="text-stone-500 font-bold text-sm">S/ 18.00</span>
+</div>
+<p class="text-xs text-stone-400 line-clamp-2 mb-2">Sopa robusta a base de mondongo, maíz mote y hierbabuena al estilo tradicional.</p>
+<span class="inline-block bg-stone-200 text-stone-600 text-[10px] font-bold px-2 py-0.5 rounded-full">Agotado</span>
+</div>
+</div>
+<!-- Plato 5: Caldo de gallina -->
+<div class="bg-surface-variant border-2 border-secondary rounded-xl p-3 shadow-sm flex items-center space-x-4">
+<div class="w-24 h-24 flex-shrink-0 bg-stoneWall overflow-hidden trapezoid-img shadow-inner">
+<div class="w-full h-full bg-cover bg-center" data-alt="Steaming hot Peruvian Caldo de Gallina chicken soup featuring a generous piece of free-range chicken, yellow noodles, hard-boiled egg, and chopped green onions in a rich golden broth." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDn-UOJxukiNT4j4ALKuOsQuHUFiMTP9fpliNULANg6wNpALj4C9WtL9nY3-6U0B-Yt1TuODOS3XqBw2AeaO6AYqNd8Rc-dmCo_Eb7vNCjD4TLN_venqt4S_0IK3FBmlhL6xHSX0QcUrDgmsd6g8dZQsSHs2B6yrf6B4eBmpKkAeTyf_ubW-jJcQdALgN2knhcpV0Ab8DaZ69hGnSCbkRi_ouGcqkYYCdXDve40zRq9s8YvYM0wX8PqHd8ZFpkQlEQ')"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline font-bold text-base text-on-surface truncate">Caldo de gallina</h3>
+<span class="text-primary font-bold text-sm">S/ 16.00</span>
+</div>
+<p class="text-xs text-on-surface-variant line-clamp-2 mb-2">Consomé concentrado de gallina de chacra con fideos, huevo duro y cebolla china.</p>
+<span class="inline-block bg-success/20 text-success text-[10px] font-bold px-2 py-0.5 rounded-full">Disponible</span>
+</div>
+</div>
+<!-- Plato 6: Caldo de cordero -->
+<div class="bg-surface-variant border-2 border-secondary rounded-xl p-3 shadow-sm flex items-center space-x-4">
+<div class="w-24 h-24 flex-shrink-0 bg-stoneWall overflow-hidden trapezoid-img shadow-inner">
+<div class="w-full h-full bg-cover bg-center" data-alt="Nourishing Andean Caldo de Cordero mutton soup with tender lamb meat, root vegetables, chuño, and fresh herbs served in a rustic earthenware bowl with warm ambient lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCqrKM5o-7OVNMTamIlxfl6WtdLBzWcU2HjqRa2_vXv_7OzltpJK56vNhYch52LBEObh-fJksBF0t52fxWZDme7Nb81mgBh3hw3prmoi5Zf_FFPkVbM0DmIBGM2DgPKpyWHGymk6YEHCv9T-ZMvMcP4LlSN8j5u8lKTG_2-fdADthrBFtuy3eXyneOC0obusVieNbVuGnT1EUTv3-Z_LJjb1h7F7nMAUI6AoLuexeAi4F_Yb9hkJOJeGKgQr-kwi4k')"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline font-bold text-base text-on-surface truncate">Caldo de cordero</h3>
+<span class="text-primary font-bold text-sm">S/ 18.00</span>
+</div>
+<p class="text-xs text-on-surface-variant line-clamp-2 mb-2">Sopa levantamuertos de cordero tierno con chuño, papas nativas y hierbas andinas.</p>
+<span class="inline-block bg-success/20 text-success text-[10px] font-bold px-2 py-0.5 rounded-full">Disponible</span>
+</div>
+</div>
+</div>
+<!-- Botón Pide directo al mozo -->
+<div class="pt-2">
+<button class="w-full bg-secondary hover:bg-secondary/90 text-on-surface font-bold py-3.5 px-6 rounded-xl shadow-lg transition-all active:scale-95 flex items-center justify-center space-x-2 border-2 border-primary/20">
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">room_service</span>
+<span class="text-base">Pide directo al mozo</span>
+</button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav aria-label="Navegación inferior" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface shadow-lg rounded-t-xl max-w-md mx-auto right-0">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1.5 hover:bg-surface-variant transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label text-xs font-medium mt-0.5">Carta</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-variant rounded-xl transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-xl">history</span>
+<span class="font-label text-xs font-medium mt-0.5">Mis visitas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-variant rounded-xl transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-xl">qr_code_2</span>
+<span class="font-label text-xs font-medium mt-0.5">Mi QR</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-variant rounded-xl transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-xl">person</span>
+<span class="font-label text-xs font-medium mt-0.5">Perfil</span>
+</a>
+</nav>
+</div>
+</body></html>

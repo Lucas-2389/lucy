@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-terracota: #C0522D;
+  --color-terracota-oscuro: #9E3F1F;
+  --color-aji: #E8A33D;
+  --color-hierba: #4F7A3A;
+  --color-crema: #FBF5EC;
+  --color-arena: #F3E9DA;
+  --color-cafe: #3B2A20;
+  --font-titulo: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-crema text-cafe font-sans antialiased;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M20 8h8v4h4v4h4v8h-4v4h-4v4h-8v-4h-4v-4h-4v-8h4v-4h4V8zm2 6v4h-4v4h4v4h4v-4h4v-4h-4v-4h-4z' fill='%23C0522D' fill-opacity='0.045'/%3E%3C/svg%3E");
+    background-size: 48px 48px;
+  }
+  h1, h2, h3 { @apply font-titulo; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@utility muro-inca {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='48' viewBox='0 0 80 48'%3E%3Cpath d='M0 0h28l6 16-8 12H0V0zm30 0h24l-4 18 6 10H34l-6-12 2-16zm26 0h24v26H58l-6-10 4-16zM0 30h26l8 18H0V30zm28 0h26l-4 18H36l-8-18zm28 0h24v18H52l4-18z' fill='none' stroke='%23C0522D' stroke-opacity='0.12' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 80px 48px;
+}
+
+@utility tocapus {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='10' viewBox='0 0 36 10'%3E%3Crect x='1' y='1' width='8' height='8' fill='%23C0522D'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%23FBF5EC'/%3E%3Crect x='13' y='1' width='8' height='8' fill='%23E8A33D'/%3E%3Crect x='15' y='3' width='4' height='4' fill='%233B2A20'/%3E%3Crect x='25' y='1' width='8' height='8' fill='%234F7A3A'/%3E%3Crect x='27' y='3' width='4' height='4' fill='%23FBF5EC'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  height: 10px;
+}
+
+@utility greca {
+  background-image: repeating-linear-gradient(90deg, #C0522D 0 6px, transparent 6px 8px, #E8A33D 8px 14px, transparent 14px 16px);
+  opacity: 0.5;
+  height: 8px;
+}
+
+@utility puerta-inca {
+  clip-path: polygon(3% 0%, 97% 0%, 100% 100%, 0% 100%);
+}
+
+@utility ventana-inca {
+  clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+}
+
+@utility anden {
+  clip-path: polygon(8% 0%, 92% 0%, 92% 28%, 100% 28%, 100% 100%, 0% 100%, 0% 28%, 8% 28%);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400;
+  line-height: 1;
+  vertical-align: middle;
+}
+.icono-lleno { font-variation-settings: "FILL" 1, "wght" 500; }
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.aparecer { animation: aparecer 0.25s ease-out; }
+@keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+.latido { animation: latido 1.4s ease-in-out infinite; }

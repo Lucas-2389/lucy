@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Mama Lucy · Mesa 4 - Tomar pedido</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#C0522D",
+            "background-light": "#f8f6f6",
+            "background-dark": "#1f1613",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --mama-crema: #FBF5EC;
+      --mama-cafe: #3B2A20;
+      --mama-cafe-suave: #6E584B;
+      --mama-aji: #E8A33D;
+      --mama-hierba: #4F7A3A;
+      --mama-terracota: #C0522D;
+      --mama-borde: #EADFD0;
+    }
+
+    body {
+      background-color: var(--mama-crema);
+      color: var(--mama-cafe);
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-playfair {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .bg-crema {
+      background-color: var(--mama-crema);
+    }
+
+    .bg-hierba {
+      background-color: var(--mama-hierba);
+    }
+
+    .text-hierba {
+      color: var(--mama-hierba);
+    }
+
+    .bg-aji {
+      background-color: var(--mama-aji);
+    }
+
+    .text-aji {
+      color: var(--mama-aji);
+    }
+
+    .text-cafe {
+      color: var(--mama-cafe);
+    }
+
+    .text-cafe-suave {
+      color: var(--mama-cafe-suave);
+    }
+
+    .border-crema {
+      border-color: var(--mama-borde);
+    }
+
+    /* Hide scrollbar for horizontal tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-28">
+<!-- 1. Banner de aviso verde (#4F7A3A) -->
+<div class="bg-hierba text-white px-4 py-2.5 flex items-center justify-between shadow-sm sticky top-0 z-40">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<span class="text-sm font-semibold tracking-tight">Mesa 2: pedido LISTO para recoger</span>
+</div>
+<span class="text-xs font-medium bg-white/20 px-2 py-0.5 rounded-full">Ahora</span>
+</div>
+<!-- 2. Cabecera con título, botón QR y greca escalonada inca-ayacuchana -->
+<header class="bg-white/80 backdrop-blur-sm shadow-sm">
+<div class="px-4 pt-4 pb-3">
+<div class="flex items-start justify-between gap-3">
+<div>
+<div class="flex items-center gap-1.5 text-xs font-semibold text-primary uppercase tracking-wider mb-0.5">
+<span>Mama Lucy</span>
+<span>•</span>
+<span>Salón Principal</span>
+</div>
+<h1 class="font-playfair text-2xl font-bold text-cafe leading-tight">
+            Mesa 4 · 3 comensales
+          </h1>
+</div>
+<button class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-primary/30 bg-crema text-primary text-xs font-semibold shadow-sm active:scale-95 transition-transform" onclick="mostrarToast('Cámara lista para escanear QR del cliente')" type="button">
+<span class="material-symbols-outlined text-base">qr_code_scanner</span>
+<span>Escanear QR del cliente</span>
+</button>
+</div>
+</div>
+<!-- Decoración sutil de greca escalonada inca-ayacuchana -->
+<div aria-hidden="true" class="w-full h-2.5 overflow-hidden flex">
+<svg class="w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 360 10" xmlns="http://www.w3.org/2000/svg"><pattern height="12" id="greca-inca" patternunits="userSpaceOnUse" width="36"><rect fill="#FBF5EC" height="12" width="36"></rect><path d="M0 12V8H6V4H12V0H18V4H24V8H30V12H36" fill="none" stroke="#C0522D" stroke-width="2"></path><rect fill="#E8A33D" height="4" width="4" x="14" y="6"></rect><rect fill="#4F7A3A" height="3" width="3" x="30" y="2"></rect></pattern><rect fill="url(#greca-inca)" height="12" width="360"></rect></svg>
+</div>
+</header>
+<main class="flex-1 px-4 pt-4 space-y-5 max-w-lg mx-auto w-full">
+<!-- 3. Pestañas por comensal -->
+<section aria-label="Comensales">
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="tabs-comensales">
+<button class="tab-btn shrink-0 flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border-2 border-primary shadow-sm text-cafe font-semibold text-sm transition-all active:scale-95" data-tab="1" type="button">
+<span>Comensal 1 · Carla</span>
+<span class="inline-flex items-center gap-1 bg-hierba text-white text-[11px] font-medium px-2 py-0.5 rounded-full">
+<svg aria-hidden="true" class="w-3 h-3 shrink-0" fill="currentColor" viewbox="0 0 24 24">
+<path d="M9 2h6v4h3v3h4v6h-4v3h-3v4H9v-4H6v-3H2V9h4V6h3V2zm3 7a3 3 0 100 6 3 3 0 000-6z"></path>
+</svg>
+<span>cliente vinculada</span>
+</span>
+</button>
+<button class="tab-btn shrink-0 flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/60 border border-crema text-cafe-suave font-medium text-sm transition-all active:scale-95" data-tab="2" type="button">
+<span>Comensal 2</span>
+</button>
+<button class="tab-btn shrink-0 flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/60 border border-crema text-cafe-suave font-medium text-sm transition-all active:scale-95" data-tab="3" type="button">
+<span>Comensal 3</span>
+</button>
+</div>
+</section>
+<!-- 4. Sección "Pedido de Comensal 1 · Carla" -->
+<section class="space-y-3" id="seccion-pedido">
+<div class="flex items-center justify-between">
+<h2 class="font-playfair text-lg font-bold text-cafe" id="titulo-comensal">
+          Pedido de Comensal 1 · Carla
+        </h2>
+<span class="text-xs font-semibold text-primary bg-primary/10 px-2.5 py-1 rounded-full" id="contador-platos">
+          2 platos
+        </span>
+</div>
+<div class="space-y-3" id="lista-pedido">
+<!-- Items renderizados por JS -->
+</div>
+</section>
+<!-- 5. Buscador y lista rápida de platos de la carta para agregar -->
+<section class="space-y-3 pt-1">
+<h2 class="font-playfair text-lg font-bold text-cafe">
+        Agregar de la carta
+      </h2>
+<!-- Barra de búsqueda -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-cafe-suave text-xl pointer-events-none">search</span>
+<input class="w-full pl-11 pr-4 py-3 rounded-xl bg-white border border-crema text-sm text-cafe placeholder:text-cafe-suave/70 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary shadow-sm" id="buscador-carta" placeholder="Buscar plato de la carta..." type="text"/>
+</div>
+<!-- Lista rápida -->
+<div class="bg-white rounded-xl border border-crema divide-y divide-crema shadow-sm overflow-hidden" id="lista-rapida">
+<!-- Platos rápidos renderizados por JS -->
+</div>
+</section>
+<!-- 6. Resumen de cuenta -->
+<section class="bg-white rounded-xl border border-crema p-4 shadow-sm space-y-2.5">
+<div class="flex items-center justify-between text-sm text-cafe-suave">
+<span>Subtotal Comensal 1</span>
+<span class="font-semibold text-cafe" id="subtotal-comensal">S/ 34.00</span>
+</div>
+<div class="border-t border-dashed border-crema pt-2.5 flex items-center justify-between">
+<span class="text-base font-bold text-cafe">Total de la mesa</span>
+<span class="text-xl font-bold text-primary" id="total-mesa">S/ 120.00</span>
+</div>
+</section>
+</main>
+<!-- 7. Botón grande fijo en la parte inferior en color terracota (#C0522D) -->
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-crema/95 backdrop-blur-md px-4 py-3 shadow-[0_-4px_16px_rgba(59,42,32,0.08)]">
+<div class="max-w-lg mx-auto">
+<button class="w-full bg-primary text-white font-semibold text-base py-3.5 px-6 rounded-xl shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition-transform" onclick="enviarComanda()" type="button"><span class="material-symbols-outlined text-xl text-aji" style="font-variation-settings: 'FILL' 1;">flare</span><span class="material-symbols-outlined text-xl">restaurant</span><span>Enviar comanda a cocina</span></button>
+</div>
+</div>
+<!-- Toast de confirmación -->
+<div class="fixed top-14 left-1/2 -translate-x-1/2 z-50 hidden bg-cafe text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 transition-opacity" id="toast">
+<span class="material-symbols-outlined text-base text-aji">check_circle</span>
+<span id="toast-msg"></span>
+</div>
+<script>
+    const pedidoComensal1 = [
+      { id: 1, nombre: "Lomo saltado", precio: 28.00, cantidad: 1, observacion: "sin cebolla" },
+      { id: 2, nombre: "Chicha morada", precio: 6.00, cantidad: 1, observacion: "" }
+    ];
+
+    const cartaRapida = [
+      { id: 101, nombre: "Puca picante", precio: 18.00 },
+      { id: 102, nombre: "Tallarín saltado", precio: 20.00 },
+      { id: 103, nombre: "Caldo de gallina", precio: 16.00 }
+    ];
+
+    // Base de otros comensales para mantener el total de la mesa en S/ 120.00 inicialmente (34 + 86 = 120)
+    const baseOtrosComensales = 86.00;
+    let tabActiva = 1;
+
+    function formatSoles(monto) {
+      return `S/ ${monto.toFixed(2)}`;
+    }
+
+    function renderPedido() {
+      const contenedor = document.getElementById("lista-pedido");
+      const contador = document.getElementById("contador-platos");
+
+      if (tabActiva !== 1) {
+        contador.textContent = "0 platos";
+        contenedor.innerHTML = `
+          <div class="bg-white/70 rounded-xl border border-dashed border-crema p-6 text-center text-sm text-cafe-suave">
+            Aún no hay platos asignados a este comensal. Selecciona platos de la carta abajo.
+          </div>
+        `;
+        return;
+      }
+
+      const totalItems = pedidoComensal1.reduce((acc, item) => acc + item.cantidad, 0);
+      contador.textContent = `${totalItems} ${totalItems === 1 ? 'plato' : 'platos'}`;
+
+      contenedor.innerHTML = pedidoComensal1.map((item, idx) => `
+        <div class="bg-white rounded-xl border border-crema p-4 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="font-semibold text-base text-cafe">${item.nombre}</h3>
+              <p class="text-sm font-bold text-primary mt-0.5">${formatSoles(item.precio)}</p>
+            </div>
+
+            <!-- Controles de cantidad (- / +) -->
+            <div class="flex items-center gap-2 bg-crema rounded-lg p-1 border border-crema">
+              <button
+                type="button"
+                onclick="cambiarCantidad(${idx}, -1)"
+                class="w-8 h-8 rounded-md bg-white text-cafe flex items-center justify-center shadow-sm active:scale-95 transition-transform"
+                aria-label="Disminuir cantidad"
+              >
+                <span class="material-symbols-outlined text-lg">remove</span>
+              </button>
+              <span class="w-6 text-center font-bold text-sm text-cafe">${item.cantidad}</span>
+              <button
+                type="button"
+                onclick="cambiarCantidad(${idx}, 1)"
+                class="w-8 h-8 rounded-md bg-primary text-white flex items-center justify-center shadow-sm active:scale-95 transition-transform"
+                aria-label="Aumentar cantidad"
+              >
+                <span class="material-symbols-outlined text-lg">add</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Campo de observación -->
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-cafe-suave text-base pointer-events-none">edit_note</span>
+            <input
+              type="text"
+              value="${item.observacion}"
+              onchange="actualizarObservacion(${idx}, this.value)"
+              placeholder="Agregar observación..."
+              class="w-full pl-9 pr-3 py-2 rounded-lg bg-crema/70 border border-crema text-xs text-cafe placeholder:text-cafe-suave/70 focus:outline-none focus:ring-1 focus:ring-primary focus:bg-white"
+            >
+          </div>
+        </div>
+      `).join("");
+
+      actualizarTotales();
+    }
+
+    function renderCartaRapida(filtro = "") {
+      const contenedor = document.getElementById("lista-rapida");
+      const filtrados = cartaRapida.filter(p =>
+        p.nombre.toLowerCase().includes(filtro.toLowerCase())
+      );
+
+      if (filtrados.length === 0) {
+        contenedor.innerHTML = `
+          <div class="p-4 text-center text-sm text-cafe-suave">
+            No se encontraron platos con "${filtro}"
+          </div>
+        `;
+        return;
+      }
+
+      contenedor.innerHTML = filtrados.map(plato => `
+        <div class="flex items-center justify-between px-4 py-3 gap-3">
+          <div>
+            <p class="font-medium text-sm text-cafe">${plato.nombre}</p>
+            <p class="text-xs font-semibold text-cafe-suave">${formatSoles(plato.precio)}</p>
+          </div>
+          <button
+            type="button"
+            onclick="agregarPlato(${plato.id})"
+            class="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-crema border border-primary/30 text-primary text-xs font-bold active:scale-95 transition-transform"
+          >
+            <span>+ Agregar</span>
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function cambiarCantidad(idx, delta) {
+      const item = pedidoComensal1[idx];
+      if (!item) return;
+      item.cantidad += delta;
+      if (item.cantidad <= 0) {
+        pedidoComensal1.splice(idx, 1);
+      }
+      renderPedido();
+    }
+
+    function actualizarObservacion(idx, valor) {
+      if (pedidoComensal1[idx]) {
+        pedidoComensal1[idx].observacion = valor;
+      }
+    }
+
+    function agregarPlato(id) {
+      const plato = cartaRapida.find(p => p.id === id);
+      if (!plato) return;
+      const existente = pedidoComensal1.find(p => p.nombre === plato.nombre);
+      if (existente) {
+        existente.cantidad += 1;
+      } else {
+        pedidoComensal1.push({
+          id: plato.id,
+          nombre: plato.nombre,
+          precio: plato.precio,
+          cantidad: 1,
+          observacion: ""
+        });
+      }
+      if (tabActiva !== 1) {
+        seleccionarTab(1);
+      } else {
+        renderPedido();
+      }
+      mostrarToast(`${plato.nombre} agregado a Comensal 1`);
+    }
+
+    function actualizarTotales() {
+      const subtotal = pedidoComensal1.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
+      const totalMesa = baseOtrosComensales + subtotal;
+      document.getElementById("subtotal-comensal").textContent = formatSoles(subtotal);
+      document.getElementById("total-mesa").textContent = formatSoles(totalMesa);
+    }
+
+    function seleccionarTab(num) {
+      tabActiva = num;
+      const botones = document.querySelectorAll(".tab-btn");
+      botones.forEach(btn => {
+        const esActiva = Number(btn.dataset.tab) === num;
+        if (esActiva) {
+          btn.className = "tab-btn shrink-0 flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border-2 border-primary shadow-sm text-cafe font-semibold text-sm transition-all active:scale-95";
+        } else {
+          btn.className = "tab-btn shrink-0 flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/60 border border-crema text-cafe-suave font-medium text-sm transition-all active:scale-95";
+        }
+      });
+
+      const titulo = document.getElementById("titulo-comensal");
+      titulo.textContent = num === 1 ? "Pedido de Comensal 1 · Carla" : `Pedido de Comensal ${num}`;
+      renderPedido();
+    }
+
+    function enviarComanda() {
+      mostrarToast("Comanda de Mesa 4 enviada a cocina");
+    }
+
+    let toastTimeout;
+    function mostrarToast(mensaje) {
+      const toast = document.getElementById("toast");
+      const msg = document.getElementById("toast-msg");
+      msg.textContent = mensaje;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2600);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => seleccionarTab(Number(btn.dataset.tab)));
+    });
+
+    document.getElementById("buscador-carta").addEventListener("input", (e) => {
+      renderCartaRapida(e.target.value);
+    });
+
+    // Inicializar
+    renderPedido();
+    renderCartaRapida();
+  </script>
+</body></html>

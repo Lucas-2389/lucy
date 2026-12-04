@@ -1,0 +1,3 @@
+# Solo para desarrollo local: muestra el código de acceso en pantalla (no hay servicio de correo).
+# El servidor además solo lo muestra si la petición llega a localhost.
+MODO_DEMO=true

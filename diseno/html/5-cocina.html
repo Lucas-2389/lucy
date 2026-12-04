@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cocina Inca · Mama Lucy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#C0522D",
+            "background-light": "#f8f6f6",
+            "background-dark": "#1f1613",
+          },
+          fontFamily: {
+            "display": ["Public Sans", "Inter", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --crema: #FBF5EC;
+      --cafe: #3B2A20;
+      --cafe-suave: #6E5849;
+      --terracota: #C0522D;
+      --aji: #E8A33D;
+      --hierba: #4F7A3A;
+    }
+
+    body {
+      background-color: var(--crema);
+      color: var(--cafe);
+      font-family: 'Inter', sans-serif;
+      background-image: radial-gradient(#d8ccbc 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+    }
+
+    .font-playfair {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .bg-crema { background-color: var(--crema); }
+    .text-cafe { color: var(--cafe); }
+    .text-cafe-suave { color: var(--cafe-suave); }
+    .bg-aji { background-color: var(--aji); }
+    .border-aji { border-color: var(--aji); }
+    .text-aji-oscuro { color: #8A580C; }
+    .bg-aji-suave { background-color: #FDF2DF; }
+    .bg-hierba { background-color: var(--hierba); }
+    .border-hierba { border-color: var(--hierba); }
+    .text-hierba { color: var(--hierba); }
+    .bg-hierba-suave { background-color: #EAF2E5; }
+
+    /* Franja tocapus muy vistosa y ancha */
+    .tocapu-franja {
+      height: 18px;
+      width: 100%;
+      background-color: #8A3815;
+      background-image:
+        linear-gradient(135deg, #E8A33D 25%, transparent 25%),
+        linear-gradient(225deg, #E8A33D 25%, transparent 25%),
+        linear-gradient(45deg, #FBF5EC 25%, transparent 25%),
+        linear-gradient(315deg, #FBF5EC 25%, #4F7A3A 25%);
+      background-position: 16px 0, 16px 0, 0 0, 0 0;
+      background-size: 32px 18px;
+      background-repeat: repeat-x;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    /* Marco trapezoidal inca para número de mesa */
+    .inca-badge {
+      clip-path: polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%);
+      background: #FBF5EC;
+      border-bottom: 3px solid var(--terracota);
+      padding: 4px 16px;
+    }
+
+    .kanban-card {
+      box-shadow: 0 6px 20px rgba(59, 42, 32, 0.08);
+      border: 1px solid rgba(59, 42, 32, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Greca escalonada decorativa en las tarjetas */
+    .card-step-accent {
+      height: 6px;
+      width: 100%;
+      background: repeating-linear-gradient(90deg, #C0522D, #C0522D 12px, #E8A33D 12px, #E8A33D 24px, #4F7A3A 24px, #4F7A3A 36px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-crema text-cafe antialiased selection:bg-primary selection:text-white">
+<!-- Cabecera superior terracota estilo muro inca -->
+<header class="bg-primary text-white shadow-lg sticky top-0 z-30 border-b-4 border-[#933b1e]" style="background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.06), rgba(0,0,0,0.06) 2px, transparent 2px, transparent 4px);">
+<div class="max-w-[1600px] mx-auto px-6 py-4 flex items-center justify-between gap-4">
+<!-- Izquierda -->
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-xl bg-amber-400/20 border-2 border-amber-300 flex items-center justify-center backdrop-blur-sm shadow-inner relative">
+<span class="material-symbols-outlined text-4xl text-amber-300 drop-shadow">wb_sunny</span>
+</div>
+<div>
+<h1 class="font-playfair text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-none flex items-center gap-3 drop-shadow-sm">
+            Cocina Inca · Mama Lucy
+          </h1>
+<p class="text-sm text-amber-100 font-semibold mt-1 tracking-wide uppercase">
+            Tablero de comandas en vivo · Tradición Andina
+          </p>
+</div>
+</div>
+<!-- Centro / Derecha -->
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-2.5 bg-black/20 px-4 py-2.5 rounded-xl border border-white/10">
+<span class="material-symbols-outlined text-2xl text-amber-300">schedule</span>
+<span class="text-2xl font-bold tracking-tight tabular-nums text-white" id="clock-display">13:24</span>
+</div>
+<div class="flex items-center gap-2.5 bg-crema text-cafe px-5 py-2.5 rounded-xl shadow-md border-2 border-amber-400">
+<span class="w-3.5 h-3.5 rounded-full bg-primary animate-ping"></span>
+<span class="text-xl font-extrabold tracking-tight text-cafe">5 comandas activas</span>
+</div>
+</div>
+</div>
+<!-- Franja geométrica de tocapus ancha -->
+<div aria-hidden="true" class="tocapu-franja"></div>
+</header>
+<!-- Cuerpo principal: 3 columnas Kanban con usnu escalonado -->
+<main class="flex-1 max-w-[1600px] w-full mx-auto px-6 py-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 h-full items-start">
+<!-- Columna 1: Pendientes (#E8A33D) -->
+<section class="flex flex-col rounded-2xl bg-white/70 backdrop-blur border-2 border-aji/40 shadow-lg overflow-hidden transition-all">
+<div class="border-t-[10px] border-aji bg-white px-6 py-5 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-3">
+<div class="p-2 rounded-lg bg-aji-suave text-aji-oscuro">
+<span class="material-symbols-outlined text-3xl">pending_actions</span>
+</div>
+<h2 class="font-playfair text-2xl font-extrabold text-cafe">Pendientes</h2>
+</div>
+<span class="bg-aji text-white text-xl font-black px-4 py-1 rounded-full shadow-inner" id="count-pendientes">2</span>
+</div>
+<div class="p-5 flex flex-col gap-6" id="col-pendientes">
+<!-- Tarjeta MESA 4 -->
+<article class="kanban-card bg-white rounded-xl flex flex-col" data-status="pendientes">
+<div class="card-step-accent"></div>
+<div class="p-5 flex flex-col gap-4">
+<div class="flex items-start justify-between gap-2 border-b border-black/10 pb-3">
+<div class="flex items-center gap-3">
+<div class="inca-badge bg-amber-50 px-3 py-1 border border-aji/50 shadow-sm">
+<h3 class="font-playfair text-2xl font-black text-cafe tracking-wider">MESA 4</h3>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 bg-aji-suave text-aji-oscuro text-sm font-extrabold px-3 py-1.5 rounded-lg border border-aji/30">
+<span class="material-symbols-outlined text-lg">timer</span>
+                Hace 3 min
+              </span>
+</div>
+<div class="text-sm font-semibold text-cafe-suave bg-amber-50/50 px-3 py-1 rounded border border-amber-200/50 flex items-center justify-between">
+<span>Mozo: <strong>Carlos</strong></span>
+<span class="text-xs uppercase tracking-wider text-amber-800">Salón Principal</span>
+</div>
+<ul class="flex flex-col gap-3 text-lg font-bold text-cafe">
+<li class="flex flex-col gap-1.5 bg-background-light p-2.5 rounded-lg border border-black/5">
+<span class="flex items-center justify-between"><span>2x Lomo saltado</span></span>
+<div class="inline-flex items-center gap-2 self-start bg-aji-suave border border-aji/60 text-aji-oscuro text-sm font-extrabold px-3 py-1 rounded-md">
+<span class="material-symbols-outlined text-base">warning</span>
+<span>sin cebolla</span>
+</div>
+</li>
+<li class="p-2 rounded-lg border border-transparent hover:bg-background-light transition-colors">1x Caldo de gallina</li>
+<li class="p-2 rounded-lg border border-transparent hover:bg-background-light transition-colors">1x Puca picante</li>
+</ul>
+<button class="mt-2 w-full bg-primary hover:bg-[#a64221] active:scale-[0.98] transition-all text-white text-lg font-extrabold py-4 px-5 rounded-xl flex items-center justify-center gap-3 shadow-md border-b-4 border-[#8A3815]" onclick="advanceOrder(this)" type="button">
+<span class="material-symbols-outlined text-2xl animate-bounce">local_fire_department</span>
+<span>Iniciar preparación</span>
+</button>
+</div>
+</article>
+<!-- Tarjeta MESA 7 -->
+<article class="kanban-card bg-white rounded-xl flex flex-col" data-status="pendientes">
+<div class="card-step-accent"></div>
+<div class="p-5 flex flex-col gap-4">
+<div class="flex items-start justify-between gap-2 border-b border-black/10 pb-3">
+<div class="flex items-center gap-3">
+<div class="inca-badge bg-amber-50 px-3 py-1 border border-aji/50 shadow-sm">
+<h3 class="font-playfair text-2xl font-black text-cafe tracking-wider">MESA 7</h3>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 bg-aji-suave text-aji-oscuro text-sm font-extrabold px-3 py-1.5 rounded-lg border border-aji/30">
+<span class="material-symbols-outlined text-lg">timer</span>
+                Hace 1 min
+              </span>
+</div>
+<div class="text-sm font-semibold text-cafe-suave bg-amber-50/50 px-3 py-1 rounded border border-amber-200/50 flex items-center justify-between">
+<span>Mozo: <strong>Lucía</strong></span>
+<span class="text-xs uppercase tracking-wider text-amber-800">Terraza Andina</span>
+</div>
+<ul class="flex flex-col gap-3 text-lg font-bold text-cafe">
+<li class="p-2 rounded-lg border border-transparent hover:bg-background-light transition-colors">1x Tallarín saltado</li>
+<li class="p-2 rounded-lg border border-transparent hover:bg-background-light transition-colors">2x Chicha morada</li>
+</ul>
+<button class="mt-2 w-full bg-primary hover:bg-[#a64221] active:scale-[0.98] transition-all text-white text-lg font-extrabold py-4 px-5 rounded-xl flex items-center justify-center gap-3 shadow-md border-b-4 border-[#8A3815]" onclick="advanceOrder(this)" type="button">
+<span class="material-symbols-outlined text-2xl animate-bounce">local_fire_department</span>
+<span>Iniciar preparación</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+<!-- Columna 2: En preparación (#C0522D) -->
+<section class="flex flex-col rounded-2xl bg-white/70 backdrop-blur border-2 border-primary/40 shadow-lg overflow-hidden transition-all">
+<div class="border-t-[10px] border-primary bg-white px-6 py-5 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-3">
+<div class="p-2 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-3xl">soup_kitchen</span>
+</div>
+<h2 class="font-playfair text-2xl font-extrabold text-cafe">En preparación</h2>
+</div>
+<span class="bg-primary text-white text-xl font-black px-4 py-1 rounded-full shadow-inner" id="count-preparacion">2</span>
+</div>
+<div class="p-5 flex flex-col gap-6" id="col-preparacion">
+<!-- Tarjeta MESA 2 -->
+<article class="kanban-card bg-white rounded-xl flex flex-col" data-status="preparacion">
+<div class="card-step-accent"></div>
+<div class="p-5 flex flex-col gap-4">
+<div class="flex items-start justify-between gap-2 border-b border-black/10 pb-3">
+<div class="flex items-center gap-3">
+<div class="inca-badge bg-orange-50 px-3 py-1 border border-primary/50 shadow-sm">
+<h3 class="font-playfair text-2xl font-black text-cafe tracking-wider">MESA 2</h3>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 bg-primary/15 text-primary text-sm font-extrabold px-3 py-1.5 rounded-lg border border-primary/30">
+<span class="material-symbols-outlined text-lg">timer</span>
+                Hace 11 min
+              </span>
+</div>
+<div class="text-sm font-semibold text-cafe-suave bg-orange-50/50 px-3 py-1 rounded border border-orange-200/50 flex items-center justify-between">
+<span>Mozo: <strong>Carlos</strong></span>
+<span class="text-xs uppercase tracking-wider text-primary">Salón Principal</span>
+</div>
+<ul class="flex flex-col gap-3 text-lg font-bold text-cafe">
+<li class="p-2 rounded-lg border border-transparent hover:bg-background-light transition-colors">2x Puca picante</li>
+<li class="flex flex-col gap-1.5 bg-background-light p-2.5 rounded-lg border border-black/5">
+<span>1x Caldo de cordero</span>
+<div class="inline-flex items-center gap-2 self-start bg-aji-suave border border-aji/60 text-aji-oscuro text-sm font-extrabold px-3 py-1 rounded-md">
+<span class="material-symbols-outlined text-base">warning</span>
+<span>poco ají</span>
+</div>
+</li>
+</ul>
+<button class="mt-2 w-full bg-hierba hover:bg-[#3f622f] active:scale-[0.98] transition-all text-white text-lg font-extrabold py-4 px-5 rounded-xl flex items-center justify-center gap-3 shadow-md border-b-4 border-[#355227]" onclick="advanceOrder(this)" type="button">
+<span class="material-symbols-outlined text-2xl">check_circle</span>
+<span>Marcar lista</span>
+</button>
+</div>
+</article>
+<!-- Tarjeta MESA 1 -->
+<article class="kanban-card bg-white rounded-xl flex flex-col" data-status="preparacion">
+<div class="card-step-accent"></div>
+<div class="p-5 flex flex-col gap-4">
+<div class="flex items-start justify-between gap-2 border-b border-black/10 pb-3">
+<div class="flex items-center gap-3">
+<div class="inca-badge bg-orange-50 px-3 py-1 border border-primary/50 shadow-sm">
+<h3 class="font-playfair text-2xl font-black text-cafe tracking-wider">MESA 1</h3>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 bg-primary/15 text-primary text-sm font-extrabold px-3 py-1.5 rounded-lg border border-primary/30">
+<span class="material-symbols-outlined text-lg">timer</span>
+                Hace 8 min
+              </span>
+</div>
+<div class="text-sm font-semibold text-cafe-suave bg-orange-50/50 px-3 py-1 rounded border border-orange-200/50 flex items-center justify-between">
+<span>Mozo: <strong>Mateo</strong></span>
+<span class="text-xs uppercase tracking-wider text-primary">Patio Central</span>
+</div>
+<ul class="flex flex-col gap-3 text-lg font-bold text-cafe">
+<li class="p-2 rounded-lg border border-transparent hover:bg-background-light transition-colors">3x Menú del día</li>
+<li class="p-2 rounded-lg border border-transparent hover:bg-background-light transition-colors">1x Lomo saltado</li>
+</ul>
+<button class="mt-2 w-full bg-hierba hover:bg-[#3f622f] active:scale-[0.98] transition-all text-white text-lg font-extrabold py-4 px-5 rounded-xl flex items-center justify-center gap-3 shadow-md border-b-4 border-[#355227]" onclick="advanceOrder(this)" type="button">
+<span class="material-symbols-outlined text-2xl">check_circle</span>
+<span>Marcar lista</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+<!-- Columna 3: Listas (#4F7A3A) -->
+<section class="flex flex-col rounded-2xl bg-white/70 backdrop-blur border-2 border-hierba/40 shadow-lg overflow-hidden transition-all">
+<div class="border-t-[10px] border-hierba bg-white px-6 py-5 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-3">
+<div class="p-2 rounded-lg bg-hierba-suave text-hierba">
+<span class="material-symbols-outlined text-3xl">task_alt</span>
+</div>
+<h2 class="font-playfair text-2xl font-extrabold text-cafe">Listas</h2>
+</div>
+<span class="bg-hierba text-white text-xl font-black px-4 py-1 rounded-full shadow-inner" id="count-listas">1</span>
+</div>
+<div class="p-5 flex flex-col gap-6" id="col-listas">
+<!-- Tarjeta MESA 9 -->
+<article class="kanban-card bg-white rounded-xl flex flex-col" data-status="listas">
+<div class="card-step-accent"></div>
+<div class="p-5 flex flex-col gap-4">
+<div class="flex items-start justify-between gap-2 border-b border-black/10 pb-3">
+<div class="flex items-center gap-3">
+<div class="inca-badge bg-green-50 px-3 py-1 border border-hierba/50 shadow-sm">
+<h3 class="font-playfair text-2xl font-black text-cafe tracking-wider">MESA 9</h3>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 bg-hierba-suave text-hierba text-sm font-extrabold px-3 py-1.5 rounded-lg border border-hierba/30">
+<span class="material-symbols-outlined text-lg">timer</span>
+                Hace 16 min
+              </span>
+</div>
+<div class="text-sm font-semibold text-cafe-suave bg-green-50/50 px-3 py-1 rounded border border-green-200/50 flex items-center justify-between">
+<span>Mozo: <strong>Lucía</strong></span>
+<span class="text-xs uppercase tracking-wider text-green-800">Terraza Andina</span>
+</div>
+<ul class="flex flex-col gap-3 text-lg font-bold text-cafe">
+<li class="p-2 rounded-lg border border-transparent hover:bg-background-light transition-colors">2x Caldo de gallina</li>
+<li class="p-2 rounded-lg border border-transparent hover:bg-background-light transition-colors">1x Tallarín saltado</li>
+</ul>
+<div class="mt-2 w-full bg-hierba-suave border-2 border-hierba/40 text-hierba text-lg font-extrabold py-4 px-5 rounded-xl flex items-center justify-center gap-3 select-none shadow-inner">
+<span class="material-symbols-outlined text-2xl">done_all</span>
+<span>Avisado al mozo ✓</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+</div>
+</main>
+<footer class="mt-auto bg-[#2C1F18] text-amber-100/80 py-4 px-6 text-center text-sm border-t-2 border-[#483327]">
+<div class="max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
+<p class="font-medium">Mama Lucy · Cocina Tradicional Peruana &amp; Sistema de Comandas Inteligente</p>
+<p class="text-amber-400 font-bold tracking-wider">TAHUANTINSUYU KITCHEN OPS</p>
+</div>
+</footer>
+<script>
+    function updateCounts() {
+      const pCount = document.getElementById('col-pendientes').children.length;
+      const eCount = document.getElementById('col-preparacion').children.length;
+      const lCount = document.getElementById('col-listas').children.length;
+
+      document.getElementById('count-pendientes').textContent = pCount;
+      document.getElementById('count-preparacion').textContent = eCount;
+      document.getElementById('count-listas').textContent = lCount;
+
+      const total = pCount + eCount + lCount;
+      document.getElementById('active-orders-count').textContent = `${total} comandas activas`;
+    }
+
+    function advanceOrder(button) {
+      const card = button.closest('article');
+      const currentStatus = card.getAttribute('data-status');
+
+      if (currentStatus === 'pendientes') {
+        card.setAttribute('data-status', 'preparacion');
+        
+        // Actualizar etiqueta de color y estilo del badge de tiempo según la columna nueva
+        const badge = card.querySelector('span.inline-flex');
+        badge.className = 'inline-flex items-center gap-1.5 bg-primary/15 text-primary text-sm font-extrabold px-3 py-1.5 rounded-lg border border-primary/30';
+        
+        // Actualizar botón a "Marcar lista"
+        button.className = 'mt-2 w-full bg-hierba hover:bg-[#3f622f] active:scale-[0.98] transition-all text-white text-lg font-extrabold py-4 px-5 rounded-xl flex items-center justify-center gap-3 shadow-md border-b-4 border-[#355227]';
+        button.innerHTML = '<span class="material-symbols-outlined text-2xl">check_circle</span><span>Marcar lista</span>';
+        
+        document.getElementById('col-preparacion').appendChild(card);
+      } else if (currentStatus === 'preparacion') {
+        card.setAttribute('data-status', 'listas');
+        
+        const badge = card.querySelector('span.inline-flex');
+        badge.className = 'inline-flex items-center gap-1.5 bg-hierba-suave text-hierba text-sm font-extrabold px-3 py-1.5 rounded-lg border border-hierba/30';
+
+        const notifyBadge = document.createElement('div');
+        notifyBadge.className = 'mt-2 w-full bg-hierba-suave border-2 border-hierba/40 text-hierba text-lg font-extrabold py-4 px-5 rounded-xl flex items-center justify-center gap-3 select-none shadow-inner';
+        notifyBadge.innerHTML = '<span class="material-symbols-outlined text-2xl">done_all</span><span>Avisado al mozo ✓</span>';
+        button.replaceWith(notifyBadge);
+        
+        document.getElementById('col-listas').appendChild(card);
+      }
+
+      updateCounts();
+    }
+  </script>
+</body></html>

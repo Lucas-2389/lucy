@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mama-lucy",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/fotos/*"]
+  },
+  "observability": { "enabled": true },
+  // Base de datos: platos, mesas, usuarios, atenciones, comandas, visitas
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mama-lucy-db",
+      // Reemplazar por el ID real tras `wrangler d1 create mama-lucy-db`
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  // Fotos de los platos
+  "r2_buckets": [{ "binding": "FOTOS", "bucket_name": "mama-lucy-fotos" }],
+  // Sesiones de clientes y personal
+  "kv_namespaces": [
+    {
+      "binding": "SESIONES",
+      // Reemplazar por el ID real tras `wrangler kv namespace create SESIONES`
+      "id": "00000000000000000000000000000000"
+    }
+  ]
+  // MODO_DEMO solo se define en .dev.vars (desarrollo local); nunca en producción
+}
