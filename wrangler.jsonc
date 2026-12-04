@@ -14,8 +14,7 @@
     {
       "binding": "DB",
       "database_name": "mama-lucy-db",
-      // Reemplazar por el ID real tras `wrangler d1 create mama-lucy-db`
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "740bf8e0-62a0-4916-8b24-70e40c0b74ca"
     }
   ],
   // Fotos de los platos
@@ -24,8 +23,7 @@
   "kv_namespaces": [
     {
       "binding": "SESIONES",
-      // Reemplazar por el ID real tras `wrangler kv namespace create SESIONES`
-      "id": "00000000000000000000000000000000"
+      "id": "0735760aa6cb43d884b87e3cd5752f1c"
     }
   ]
   // MODO_DEMO solo se define en .dev.vars (desarrollo local); nunca en producción
