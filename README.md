@@ -17,7 +17,7 @@ el cliente ve la carta y pide al mozo; se paga en el local. Todo corre en **Clou
 
 | Ruta | Quién | Qué hace |
 |---|---|---|
-| `/` | Cliente | Bienvenida, registro e inicio de sesión con correo + código de un solo uso |
+| `/` | Cliente | Bienvenida, registro e inicio de sesión con celular + PIN |
 | `/carta` | Todos | Carta con categorías, precios en S/ y disponibilidad |
 | `/visitas` | Cliente | Pirámide de visitas (usnu), QR personal e historial |
 | `/personal` | Personal | Acceso con usuario y PIN |
@@ -40,7 +40,6 @@ Requisitos: Node.js 20 o superior.
 
 ```powershell
 npm install
-copy .dev.vars.example .dev.vars   # activa MODO_DEMO solo en tu PC
 npm run db:local      # crea las tablas y los datos de prueba en D1 local
 npm run fotos:local   # sube las fotos de fotos/platos/ al R2 local
 npm run dev           # http://localhost:5173
@@ -54,8 +53,9 @@ npm run dev           # http://localhost:5173
 | Mozo | `rosa` o `juan` | `1111` |
 | Cocina | `lucy` | `2222` |
 
-Clientes: `carla@ejemplo.com` (5 visitas: su próxima visita tiene 20 %) y `pedro@ejemplo.com` (3 visitas).
-Como en desarrollo no hay servicio de correo, el código de acceso aparece en pantalla (`MODO_DEMO`, definido solo en `.dev.vars` y solo en `localhost`).
+Clientes (celular + PIN `1234`): Carla `987654321` (5 visitas: su próxima visita tiene 20 %) y Pedro `912345678` (3 visitas).
+El cliente nuevo pulsa **Iniciar sesión → Soy nuevo**, escribe nombre, celular y un PIN, y ve su QR al instante.
+Si olvida su PIN: *Admin → Clientes → PIN* (con el cliente presente) y luego él lo cambia en *Perfil*.
 Sus QR: `ML-CARLA-7F3K9Q` y `ML-PEDRO-2M8XRT` (se pueden escribir a mano si la cámara no está disponible).
 
 ### Probar el flujo completo
@@ -82,8 +82,7 @@ npm run deploy
 
 Antes de usarlo con clientes reales:
 - Cambia los PIN de prueba desde *Admin → Personal*.
-- `MODO_DEMO` no se despliega (vive en `.dev.vars`), así que en producción el código no se muestra:
-  configura el envío del código por correo (por ejemplo con Cloudflare Email Service) en `/api/cliente/solicitar-codigo`.
+- Si la base ya existía con el acceso por correo, aplica `db/migraciones/0001_celular_pin.sql` con `wrangler d1 execute --remote --file=...`.
 - Opcional: Turnstile en el registro y Durable Objects para avisos por WebSocket en lugar de consultas cada 5 s.
 
 ## Estructura

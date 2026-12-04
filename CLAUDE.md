@@ -28,7 +28,9 @@ diseño del prototipo con **Google Stitch** y **todo desplegado en Cloudflare** 
 - RF-07 El mozo o el admin escanea el QR y confirma la validación.
 - RF-08 Se muestran las visitas previas y el descuento antes de cobrar, y se registra el beneficio usado.
 - RF-09 El admin actualiza la carta y consulta qué se validó, cuándo y por quién.
-- RF-10 Registro e inicio de sesión del cliente (propuesta: correo + código de un solo uso).
+- RF-10 Registro e inicio de sesión del cliente con **celular (9 dígitos) + PIN de 4 a 6 números**.
+  Decidido el 2026-12-04 en lugar de correo + código: los correos tardan, caen en spam o no llegan.
+  Si el cliente olvida su PIN, el admin lo restablece en el local (*Admin → Clientes → PIN*) y el cliente lo cambia en *Perfil*.
 
 ## Reglas de fidelización
 1. Una visita = una comida por persona. Máximo **una visita por día** por cliente.

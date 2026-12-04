@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
 import { api, type Sesion } from "../api";
-import { Boton, Chakana, Icono, Modal, MensajeError, avisar } from "../componentes";
+import { Boton, Chakana, Modal, MensajeError, avisar } from "../componentes";
 import { inicioDeRol, useSesion } from "../sesion";
 
 /** Paisaje andino con usnu (pirámide escalonada) y sol Inti */
@@ -72,47 +72,40 @@ export default function Bienvenida() {
   );
 }
 
-/** RF-10: registro e inicio de sesión con correo + código de un solo uso */
+/** RF-10: registro e inicio de sesión del cliente con celular + PIN (sin correos ni esperas) */
 function AccesoCliente({ abierto, onCerrar }: { abierto: boolean; onCerrar: () => void }) {
   const { setSesion } = useSesion();
   const navegar = useNavigate();
-  const [paso, setPaso] = useState<"correo" | "nombre" | "codigo">("correo");
-  const [email, setEmail] = useState("");
+  const [modo, setModo] = useState<"entrar" | "registro">("entrar");
   const [nombre, setNombre] = useState("");
-  const [codigo, setCodigo] = useState("");
-  const [codigoDemo, setCodigoDemo] = useState<string | null>(null);
+  const [celular, setCelular] = useState("");
+  const [pin, setPin] = useState("");
+  const [pin2, setPin2] = useState("");
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
 
-  async function pedirCodigo(e?: React.FormEvent) {
-    e?.preventDefault();
+  function cambiarModo(m: "entrar" | "registro") {
+    setModo(m);
     setError("");
-    setEnviando(true);
-    try {
-      const r = await api<{ nuevo?: boolean; enviado?: boolean; codigoDemo?: string }>("/api/cliente/solicitar-codigo", {
-        cuerpo: { email, nombre: paso === "nombre" ? nombre : undefined },
-      });
-      if (r.nuevo) setPaso("nombre");
-      else {
-        setCodigoDemo(r.codigoDemo ?? null);
-        setPaso("codigo");
-      }
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setEnviando(false);
-    }
+    setPin("");
+    setPin2("");
   }
 
-  async function verificar(e: React.FormEvent) {
+  async function enviar(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+    if (modo === "registro" && pin !== pin2) {
+      setError("Los dos PIN no coinciden.");
+      return;
+    }
     setEnviando(true);
     try {
-      const r = await api<{ sesion: Sesion }>("/api/cliente/verificar", { cuerpo: { email, codigo } });
+      const r = await api<{ sesion: Sesion }>(modo === "entrar" ? "/api/cliente/entrar" : "/api/cliente/registro", {
+        cuerpo: modo === "entrar" ? { celular, pin } : { nombre, celular, pin },
+      });
       setSesion(r.sesion);
-      avisar(`¡Hola, ${r.sesion.nombre.split(" ")[0]}!`);
-      navegar("/visitas");
+      avisar(modo === "entrar" ? `¡Hola, ${r.sesion.nombre.split(" ")[0]}!` : "¡Cuenta creada! Este es tu QR.");
+      navegar(modo === "entrar" ? "/visitas" : "/visitas#qr");
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -121,51 +114,68 @@ function AccesoCliente({ abierto, onCerrar }: { abierto: boolean; onCerrar: () =
   }
 
   const campo = "w-full rounded-xl border border-cafe/20 bg-white px-4 py-3 outline-none focus:border-terracota focus:ring-2 focus:ring-terracota/20";
+  const campoPin = `${campo} text-center text-xl tracking-[0.4em] font-semibold`;
+  const soloNumeros = (v: string, max: number) => v.replace(/\D/g, "").slice(0, max);
 
   return (
-    <Modal abierto={abierto} onCerrar={onCerrar} titulo={paso === "nombre" ? "Crea tu cuenta" : "Iniciar sesión"}>
-      {paso !== "codigo" ? (
-        <form onSubmit={pedirCodigo} className="space-y-4">
-          <p className="text-sm text-cafe/75">Te enviaremos un código de 6 dígitos a tu correo. No necesitas contraseña.</p>
-          <label className="block">
-            <span className="text-sm font-medium">Correo electrónico</span>
-            <input type="email" required autoFocus autoComplete="email" className={`${campo} mt-1`} value={email} onChange={(e) => setEmail(e.target.value)} disabled={paso === "nombre"} placeholder="tucorreo@ejemplo.com" />
-          </label>
-          {paso === "nombre" && (
-            <label className="block">
-              <span className="text-sm font-medium">¿Cómo te llamas?</span>
-              <input required autoFocus autoComplete="name" maxLength={60} className={`${campo} mt-1`} value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Nombre y apellido" />
-              <span className="text-xs text-cafe/60">Es la primera vez que vienes con este correo: crearemos tu cuenta.</span>
-            </label>
-          )}
-          {error && <MensajeError texto={error} />}
-          <Boton type="submit" className="w-full py-3" cargando={enviando}>
-            Recibir código
-          </Boton>
-        </form>
-      ) : (
-        <form onSubmit={verificar} className="space-y-4">
-          <p className="text-sm text-cafe/75">
-            Escribe el código que enviamos a <strong>{email}</strong>. Vence en 10 minutos.
-          </p>
-          {codigoDemo && (
-            <div className="rounded-xl bg-aji/15 border border-aji/40 px-4 py-3 text-sm flex items-center gap-2">
-              <Icono nombre="science" />
-              <span>
-                Modo demo (sin correo): tu código es <strong className="tracking-widest">{codigoDemo}</strong>
-              </span>
-            </div>
-          )}
-          <input inputMode="numeric" pattern="\d{6}" maxLength={6} required autoFocus autoComplete="one-time-code" aria-label="Código de 6 dígitos" className={`${campo} text-center text-2xl tracking-[0.5em] font-semibold`} value={codigo} onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ""))} placeholder="••••••" />
-          {error && <MensajeError texto={error} />}
-          <Boton type="submit" className="w-full py-3" cargando={enviando}>
-            Entrar
-          </Boton>
-          <button type="button" className="w-full text-sm text-terracota underline" onClick={() => { setPaso("correo"); setCodigo(""); setError(""); }}>
-            Usar otro correo
+    <Modal abierto={abierto} onCerrar={onCerrar} titulo={modo === "entrar" ? "Iniciar sesión" : "Crea tu cuenta"}>
+      <div className="grid grid-cols-2 gap-1 rounded-xl bg-arena p-1 mb-4" role="tablist">
+        {(["entrar", "registro"] as const).map((m) => (
+          <button
+            key={m}
+            type="button"
+            role="tab"
+            aria-selected={modo === m}
+            onClick={() => cambiarModo(m)}
+            className={`rounded-lg py-2 text-sm font-semibold transition ${modo === m ? "bg-white text-terracota shadow" : "text-cafe/60"}`}
+          >
+            {m === "entrar" ? "Ya tengo cuenta" : "Soy nuevo"}
           </button>
-        </form>
-      )}
+        ))}
+      </div>
+      <form onSubmit={enviar} className="space-y-4">
+        {modo === "registro" && (
+          <label className="block">
+            <span className="text-sm font-medium">¿Cómo te llamas?</span>
+            <input required autoComplete="name" maxLength={60} className={`${campo} mt-1`} value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Nombre y apellido" />
+          </label>
+        )}
+        <label className="block">
+          <span className="text-sm font-medium">Celular</span>
+          <div className="mt-1 flex items-center rounded-xl border border-cafe/20 bg-white focus-within:border-terracota focus-within:ring-2 focus-within:ring-terracota/20">
+            <span className="pl-4 pr-2 text-cafe/60 font-medium">+51</span>
+            <input
+              type="tel"
+              inputMode="numeric"
+              required
+              autoComplete="tel-national"
+              className="w-full rounded-xl bg-transparent px-2 py-3 outline-none tracking-wider"
+              value={celular}
+              onChange={(e) => setCelular(soloNumeros(e.target.value, 9))}
+              placeholder="987 654 321"
+              pattern="9\d{8}"
+              title="9 dígitos, empieza con 9"
+            />
+          </div>
+        </label>
+        <label className="block">
+          <span className="text-sm font-medium">{modo === "entrar" ? "PIN" : "Elige un PIN (4 a 6 números)"}</span>
+          <input type="password" inputMode="numeric" required autoComplete={modo === "entrar" ? "current-password" : "new-password"} className={`${campoPin} mt-1`} value={pin} onChange={(e) => setPin(soloNumeros(e.target.value, 6))} placeholder="••••" pattern="\d{4,6}" />
+        </label>
+        {modo === "registro" && (
+          <label className="block">
+            <span className="text-sm font-medium">Repite tu PIN</span>
+            <input type="password" inputMode="numeric" required autoComplete="new-password" className={`${campoPin} mt-1`} value={pin2} onChange={(e) => setPin2(soloNumeros(e.target.value, 6))} placeholder="••••" pattern="\d{4,6}" />
+          </label>
+        )}
+        {error && <MensajeError texto={error} />}
+        <Boton type="submit" className="w-full py-3" cargando={enviando}>
+          {modo === "entrar" ? "Entrar" : "Crear cuenta y ver mi QR"}
+        </Boton>
+        <p className="text-xs text-center text-cafe/60">
+          {modo === "entrar" ? "¿Olvidaste tu PIN? Pídele al personal que lo restablezca en el local." : "Tu celular solo se usa para identificarte. No enviamos mensajes."}
+        </p>
+      </form>
     </Modal>
   );
 }

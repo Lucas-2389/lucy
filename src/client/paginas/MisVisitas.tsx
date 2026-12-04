@@ -5,7 +5,7 @@ import { api, fechaCorta, soles } from "../api";
 import { Cargando, Encabezado, Icono, Inti, Insignia, MensajeError, NavCliente, Tarjeta, useCadaTanto } from "../componentes";
 
 interface Datos {
-  cliente: { nombre: string; email: string; qr_token: string };
+  cliente: { nombre: string; celular: string; qr_token: string };
   progreso: {
     enCiclo: number;
     meta: number;

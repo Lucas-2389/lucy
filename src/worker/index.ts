@@ -10,12 +10,10 @@ import {
   entero,
   texto,
   hoyLima,
-  sha256,
   hashPin,
   verificarPin,
   tokenAleatorio,
   codigoQr,
-  codigoAcceso,
   descuentoDe,
   VISITAS_PARA_DESCUENTO,
   PORCENTAJE_DESCUENTO,
@@ -75,16 +73,31 @@ function requiere(...roles: Rol[]) {
   };
 }
 
-/** El código se muestra en pantalla solo si MODO_DEMO=true (en .dev.vars) y la petición es local. */
-function esModoDemo(c: Ctx): boolean {
-  const host = new URL(c.req.url).hostname;
-  return c.env.MODO_DEMO === "true" && (host === "localhost" || host === "127.0.0.1" || host.endsWith(".localhost"));
+/** Celular peruano: 9 dígitos que empiezan con 9. Acepta espacios, guiones y el prefijo +51. */
+function celularDe(v: unknown): string {
+  const d = texto(v, "celular", { max: 20 }).replace(/[\s\-()]/g, "").replace(/^\+?51(?=9\d{8}$)/, "");
+  if (!/^9\d{8}$/.test(d)) falla(400, "Escribe un celular válido de 9 dígitos (empieza con 9).");
+  return d;
+}
+
+/** PIN del cliente: de 4 a 6 dígitos */
+function pinClienteDe(v: unknown, campo = "PIN"): string {
+  const p = texto(v, campo, { max: 6 });
+  if (!/^\d{4,6}$/.test(p)) falla(400, `El ${campo} debe tener de 4 a 6 números.`);
+  return p;
 }
 
 const MAX_INTENTOS_PIN = 5;
 const BLOQUEO_PIN_SEG = 15 * 60;
 const PERSONAL_SALA: Rol[] = ["mozo", "admin"];
 const PERSONAL_COCINA: Rol[] = ["cocinero", "admin"];
+
+/** Límite de intentos por cuenta (KV): tras 5 fallos, bloqueo de 15 minutos */
+async function comprobarBloqueo(c: Ctx, clave: string, mensaje: string): Promise<number> {
+  const intentos = Number((await c.env.SESIONES.get(clave)) ?? 0);
+  if (intentos >= MAX_INTENTOS_PIN) falla(429, mensaje);
+  return intentos;
+}
 
 // ───────────────────────── Autenticación ─────────────────────────
 
@@ -97,76 +110,78 @@ app.post("/api/salir", async (c) => {
   return c.json({ ok: true });
 });
 
-/** RF-10: el cliente pide un código de un solo uso a su correo */
-app.post("/api/cliente/solicitar-codigo", async (c) => {
+/** RF-10: registro del cliente con nombre, celular y PIN. Entra en el acto, sin esperar correos ni SMS. */
+app.post("/api/cliente/registro", async (c) => {
   const b = await c.req.json().catch(() => ({}));
-  const email = texto(b.email, "correo", { max: 120 }).toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) falla(400, "Escribe un correo válido.");
-
-  const existe = await c.env.DB.prepare(`SELECT id, rol FROM usuarios WHERE email = ?`).bind(email).first<{ id: number; rol: string }>();
-  if (existe && existe.rol !== "cliente") falla(400, "Este correo pertenece al personal. Usa el acceso del personal.");
-  if (!existe) {
-    const nombre = texto(b.nombre, "nombre", { max: 60, requerido: false });
-    if (!nombre) return c.json({ nuevo: true }, 200); // el cliente debe indicar su nombre para registrarse
-    await c.env.DB.prepare(`INSERT INTO usuarios (nombre, email, rol, qr_token) VALUES (?, ?, 'cliente', ?)`)
-      .bind(nombre, email, codigoQr(nombre))
-      .run();
-  }
-
-  const codigo = codigoAcceso();
-  await c.env.DB.prepare(
-    `INSERT INTO codigos_acceso (email, codigo, intentos, expira_en) VALUES (?, ?, 0, datetime('now', '+10 minutes'))
-     ON CONFLICT(email) DO UPDATE SET codigo = excluded.codigo, intentos = 0, expira_en = excluded.expira_en`,
+  const nombre = texto(b.nombre, "nombre", { max: 60 });
+  const celular = celularDe(b.celular);
+  const pin = pinClienteDe(b.pin);
+  const existe = await c.env.DB.prepare(`SELECT id FROM usuarios WHERE celular = ?`).bind(celular).first();
+  if (existe) falla(409, "Ese celular ya tiene una cuenta. Usa «Ya tengo cuenta» para entrar.");
+  const u = await c.env.DB.prepare(
+    `INSERT INTO usuarios (nombre, celular, pin_hash, rol, qr_token) VALUES (?, ?, ?, 'cliente', ?)
+     ON CONFLICT(celular) DO NOTHING RETURNING id`,
   )
-    .bind(email, await sha256(`${email}:${codigo}`))
-    .run();
-
-  // Sin servicio de correo configurado: en modo demo devolvemos el código para mostrarlo en pantalla.
-  const demo = esModoDemo(c);
-  if (!demo) console.log(`Código para ${email} generado (configurar envío de correo).`);
-  return c.json({ enviado: true, ...(demo ? { codigoDemo: codigo } : {}) });
+    .bind(nombre, celular, await hashPin(pin), codigoQr(nombre))
+    .first<{ id: number }>();
+  if (!u) falla(409, "Ese celular ya tiene una cuenta. Usa «Ya tengo cuenta» para entrar.");
+  const s: Sesion = { uid: u.id, rol: "cliente", nombre };
+  await crearSesion(c, s);
+  return c.json({ sesion: s }, 201);
 });
 
-app.post("/api/cliente/verificar", async (c) => {
+/** RF-10: el cliente entra con celular + PIN */
+app.post("/api/cliente/entrar", async (c) => {
   const b = await c.req.json().catch(() => ({}));
-  const email = texto(b.email, "correo", { max: 120 }).toLowerCase();
-  const codigo = texto(b.codigo, "código", { max: 6 });
-  // Se consume en una sola operación: si dos peticiones llegan con el mismo código, solo una lo borra.
-  const usado = await c.env.DB.prepare(
-    `DELETE FROM codigos_acceso
-     WHERE email = ? AND codigo = ? AND expira_en > datetime('now') AND intentos < 5
-     RETURNING email`,
+  const celular = celularDe(b.celular);
+  const pin = texto(b.pin, "PIN", { max: 6 });
+  const clave = `pinc:${celular}`;
+  const intentos = await comprobarBloqueo(c, clave, "Demasiados intentos fallidos. Espera 15 minutos o pide en el local que restablezcan tu PIN.");
+  const u = await c.env.DB.prepare(
+    `SELECT id, nombre, pin_hash FROM usuarios WHERE celular = ? AND rol = 'cliente' AND activo = 1`,
   )
-    .bind(email, await sha256(`${email}:${codigo}`))
-    .first();
-  if (!usado) {
-    const fila = await c.env.DB.prepare(
-      `SELECT intentos, expira_en > datetime('now') AS vigente FROM codigos_acceso WHERE email = ?`,
-    )
-      .bind(email)
-      .first<{ intentos: number; vigente: number }>();
-    if (!fila || !fila.vigente) falla(400, "El código venció. Pide uno nuevo.");
-    if (fila.intentos >= 5) falla(400, "Demasiados intentos. Pide un código nuevo.");
-    await c.env.DB.prepare(`UPDATE codigos_acceso SET intentos = intentos + 1 WHERE email = ?`).bind(email).run();
-    falla(400, "El código no es correcto.");
+    .bind(celular)
+    .first<{ id: number; nombre: string; pin_hash: string | null }>();
+  const valido = u?.pin_hash ? await verificarPin(celular, pin, u.pin_hash) : false;
+  if (!u || !valido) {
+    await c.env.SESIONES.put(clave, String(intentos + 1), { expirationTtl: BLOQUEO_PIN_SEG });
+    falla(401, "Celular o PIN incorrecto.");
   }
-  const u = await c.env.DB.prepare(`SELECT id, nombre FROM usuarios WHERE email = ? AND rol = 'cliente' AND activo = 1`)
-    .bind(email)
-    .first<{ id: number; nombre: string }>();
-  if (!u) falla(404, "No encontramos tu cuenta.");
+  await c.env.SESIONES.delete(clave);
+  if (!u.pin_hash!.startsWith("pbkdf2$")) {
+    await c.env.DB.prepare(`UPDATE usuarios SET pin_hash = ? WHERE id = ?`).bind(await hashPin(pin), u.id).run();
+  }
   const s: Sesion = { uid: u.id, rol: "cliente", nombre: u.nombre };
   await crearSesion(c, s);
   return c.json({ sesion: s });
+});
+
+/** El cliente cambia su PIN desde su perfil */
+app.post("/api/cliente/pin", requiere("cliente"), async (c) => {
+  const s = c.get("sesion");
+  const b = await c.req.json().catch(() => ({}));
+  const actual = texto(b.actual, "PIN actual", { max: 6 });
+  const nuevo = pinClienteDe(b.nuevo, "PIN nuevo");
+  const clave = `pinc:uid:${s.uid}`;
+  const intentos = await comprobarBloqueo(c, clave, "Demasiados intentos. Espera 15 minutos.");
+  const u = await c.env.DB.prepare(`SELECT celular, pin_hash FROM usuarios WHERE id = ?`)
+    .bind(s.uid)
+    .first<{ celular: string; pin_hash: string | null }>();
+  if (!u?.pin_hash || !(await verificarPin(u.celular, actual, u.pin_hash))) {
+    await c.env.SESIONES.put(clave, String(intentos + 1), { expirationTtl: BLOQUEO_PIN_SEG });
+    falla(400, "El PIN actual no es correcto.");
+  }
+  await c.env.SESIONES.delete(clave);
+  await c.env.DB.prepare(`UPDATE usuarios SET pin_hash = ? WHERE id = ?`).bind(await hashPin(nuevo), s.uid).run();
+  return c.json({ ok: true });
 });
 
 app.post("/api/personal/login", async (c) => {
   const b = await c.req.json().catch(() => ({}));
   const usuario = texto(b.usuario, "usuario", { max: 40 }).toLowerCase();
   const pin = texto(b.pin, "PIN", { max: 12 });
-  // Límite de intentos por usuario: tras 5 fallos, bloqueo de 15 minutos
   const claveIntentos = `pin:${usuario}`;
-  const intentos = Number((await c.env.SESIONES.get(claveIntentos)) ?? 0);
-  if (intentos >= MAX_INTENTOS_PIN) falla(429, "Demasiados intentos fallidos. Espera 15 minutos o pide a administración que cambie tu PIN.");
+  const intentos = await comprobarBloqueo(c, claveIntentos, "Demasiados intentos fallidos. Espera 15 minutos o pide a administración que cambie tu PIN.");
   const u = await c.env.DB.prepare(
     `SELECT id, nombre, rol, pin_hash FROM usuarios WHERE usuario = ? AND rol <> 'cliente' AND activo = 1`,
   )
@@ -220,9 +235,9 @@ app.get("/fotos/*", async (c) => {
 
 app.get("/api/cliente/progreso", requiere("cliente"), async (c) => {
   const s = c.get("sesion");
-  const u = await c.env.DB.prepare(`SELECT nombre, email, qr_token FROM usuarios WHERE id = ?`)
+  const u = await c.env.DB.prepare(`SELECT nombre, celular, qr_token FROM usuarios WHERE id = ?`)
     .bind(s.uid)
-    .first<{ nombre: string; email: string; qr_token: string }>();
+    .first<{ nombre: string; celular: string; qr_token: string }>();
   const hoy = await c.env.DB.prepare(
     `SELECT estado FROM visitas WHERE cliente_id = ? AND fecha = ? AND estado <> 'cancelada'`,
   )
@@ -802,7 +817,7 @@ app.get("/api/admin/validaciones", admin, async (c) => {
   const hasta = c.req.query("hasta") || "2999-12-31";
   const { results } = await c.env.DB.prepare(
     `SELECT v.id, v.fecha, v.estado, v.consumo, v.descuento, v.canje, v.validada_en,
-            cl.nombre AS cliente, cl.email, pe.nombre AS validada_por, m.numero AS mesa
+            cl.nombre AS cliente, cl.celular, pe.nombre AS validada_por, m.numero AS mesa
      FROM visitas v
      JOIN usuarios cl ON cl.id = v.cliente_id
      LEFT JOIN usuarios pe ON pe.id = v.validada_por
@@ -817,8 +832,8 @@ app.get("/api/admin/validaciones", admin, async (c) => {
 
 app.get("/api/admin/clientes", admin, async (c) => {
   const { results } = await c.env.DB.prepare(
-    `SELECT id, nombre, email, creado_en FROM usuarios WHERE rol = 'cliente' ORDER BY nombre`,
-  ).all<{ id: number; nombre: string; email: string; creado_en: string }>();
+    `SELECT id, nombre, celular, activo, creado_en FROM usuarios WHERE rol = 'cliente' ORDER BY nombre`,
+  ).all<{ id: number; nombre: string; celular: string; activo: number; creado_en: string }>();
   const clientes = await Promise.all(
     results.map(async (cl) => {
       const p = await progresoCliente(c.env.DB, cl.id);
@@ -826,6 +841,19 @@ app.get("/api/admin/clientes", admin, async (c) => {
     }),
   );
   return c.json({ clientes });
+});
+
+/** El cliente olvidó su PIN: en el local, administración le pone uno nuevo y él lo cambia después. */
+app.post("/api/admin/clientes/:id/pin", admin, async (c) => {
+  const id = entero(c.req.param("id"), "id");
+  const b = await c.req.json().catch(() => ({}));
+  const pin = pinClienteDe(b.pin);
+  const r = await c.env.DB.prepare(`UPDATE usuarios SET pin_hash = ? WHERE id = ? AND rol = 'cliente' RETURNING celular`)
+    .bind(await hashPin(pin), id)
+    .first<{ celular: string }>();
+  if (!r) falla(404, "No existe ese cliente.");
+  await c.env.SESIONES.delete(`pinc:${r.celular}`); // desbloquea si estaba bloqueado
+  return c.json({ ok: true });
 });
 
 app.all("/api/*", (c) => c.json({ error: "Ruta no encontrada." }, 404));

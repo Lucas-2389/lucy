@@ -11,9 +11,10 @@ INSERT INTO usuarios (id, nombre, usuario, pin_hash, rol) VALUES
   (3, 'Juan Huamán',    'juan',  '7551fd478b4479f6aa22f32e9be4e9c1687833888280957f5c9a76b01ff8fe80', 'mozo'),
   (4, 'Lucía Ccorahua', 'lucy',  'f06504395331ef356a83a93a6eeb8c6ec886c5f3d9506eef6cd623753cf591ac', 'cocinero');
 
-INSERT INTO usuarios (id, nombre, email, rol, qr_token) VALUES
-  (10, 'Carla Mendoza', 'carla@ejemplo.com', 'cliente', 'ML-CARLA-7F3K9Q'),
-  (11, 'Pedro Rojas',   'pedro@ejemplo.com', 'cliente', 'ML-PEDRO-2M8XRT');
+-- Clientes de prueba: celular + PIN 1234 (hash antiguo SHA-256(celular:pin), se migra a PBKDF2 al entrar)
+INSERT INTO usuarios (id, nombre, celular, pin_hash, rol, qr_token) VALUES
+  (10, 'Carla Mendoza', '987654321', '9b299224cab3498a931e53a69ad1cd717e44e5afe30477fe1b792fe6b84107cf', 'cliente', 'ML-CARLA-7F3K9Q'),
+  (11, 'Pedro Rojas',   '912345678', 'f72763342b927417947c6e5187628b6c3041bdbced80a38d5c0aee24d7d4fea2', 'cliente', 'ML-PEDRO-2M8XRT');
 
 INSERT INTO categorias (id, nombre, orden) VALUES
   (1, 'Menú del día', 1),

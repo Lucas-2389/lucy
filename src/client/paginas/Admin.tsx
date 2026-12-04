@@ -260,7 +260,7 @@ function Validaciones() {
               {v.map((x) => (
                 <tr key={x.id}>
                   <td className="px-3 py-2 whitespace-nowrap">{fechaCorta(x.fecha)}</td>
-                  <td className="px-3 py-2"><div className="font-medium">{x.cliente}</div><div className="text-xs text-cafe/50">{x.email}</div></td>
+                  <td className="px-3 py-2"><div className="font-medium">{x.cliente}</div><div className="text-xs text-cafe/50">{x.celular}</div></td>
                   <td className="px-3 py-2">{x.mesa}</td>
                   <td className="px-3 py-2">{x.validada_por ?? "—"}</td>
                   <td className="px-3 py-2 whitespace-nowrap">{fechaHora(x.validada_en)}</td>
@@ -283,6 +283,7 @@ function Validaciones() {
 
 function Clientes() {
   const { datos, error, cargar } = useDatos<{ clientes: any[] }>("/api/admin/clientes");
+  const [pinDe, setPinDe] = useState<any>(null);
   if (error) return <MensajeError texto={error} onReintentar={cargar} />;
   if (!datos) return <Cargando />;
   return (
@@ -291,12 +292,12 @@ function Clientes() {
       <Tarjeta className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-arena text-left">
-            <tr><th className="px-3 py-2.5">Cliente</th><th className="px-3 py-2.5">Ciclo actual</th><th className="px-3 py-2.5">Visitas totales</th><th className="px-3 py-2.5">Descuentos usados</th><th className="px-3 py-2.5">Registro</th></tr>
+            <tr><th className="px-3 py-2.5">Cliente</th><th className="px-3 py-2.5">Ciclo actual</th><th className="px-3 py-2.5">Visitas totales</th><th className="px-3 py-2.5">Descuentos usados</th><th className="px-3 py-2.5">Registro</th><th className="px-3 py-2.5"><span className="sr-only">Acciones</span></th></tr>
           </thead>
           <tbody className="divide-y divide-cafe/10">
             {datos.clientes.map((c) => (
               <tr key={c.id}>
-                <td className="px-3 py-2"><div className="font-medium">{c.nombre}</div><div className="text-xs text-cafe/50">{c.email}</div></td>
+                <td className="px-3 py-2"><div className="font-medium">{c.nombre}</div><div className="text-xs text-cafe/50">{c.celular ?? "—"}</div></td>
                 <td className="px-3 py-2">
                   <div className="flex items-center gap-2">
                     <div className="flex gap-0.5">{Array.from({ length: 5 }, (_, i) => <span key={i} className={`w-3 h-3 rounded-sm ${i < c.enCiclo ? "bg-terracota" : "bg-arena"}`} />)}</div>
@@ -306,11 +307,34 @@ function Clientes() {
                 <td className="px-3 py-2">{c.totalValidadas}</td>
                 <td className="px-3 py-2">{c.canjes}</td>
                 <td className="px-3 py-2 whitespace-nowrap">{fechaHora(c.creado_en)}</td>
+                <td className="px-3 py-2 text-right">
+                  <Boton variante="fantasma" className="text-sm px-2 py-1.5" onClick={() => setPinDe(c)} aria-label={`Restablecer PIN de ${c.nombre}`}><Icono nombre="password" /> PIN</Boton>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </Tarjeta>
+      <Modal abierto={!!pinDe} onCerrar={() => setPinDe(null)} titulo={`Restablecer PIN · ${pinDe?.nombre ?? ""}`}>
+        <form
+          className="space-y-3"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const pin = new FormData(e.currentTarget).get("pin");
+            try {
+              await api(`/api/admin/clientes/${pinDe.id}/pin`, { cuerpo: { pin } });
+              avisar("PIN restablecido. Pídele al cliente que lo cambie en su perfil.");
+              setPinDe(null);
+            } catch (err: any) {
+              avisar(err.message, "error");
+            }
+          }}
+        >
+          <p className="text-sm text-cafe/70">Hazlo solo con el cliente presente en el local. Celular: <strong>{pinDe?.celular}</strong></p>
+          <input name="pin" required inputMode="numeric" pattern="[0-9]{4,6}" maxLength={6} className="w-full rounded-xl border border-cafe/20 bg-white px-4 py-3 tracking-[0.4em]" placeholder="4 a 6 dígitos" />
+          <Boton type="submit" className="w-full">Guardar PIN</Boton>
+        </form>
+      </Modal>
     </div>
   );
 }

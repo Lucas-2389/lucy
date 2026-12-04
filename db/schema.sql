@@ -16,21 +16,13 @@ DROP TABLE IF EXISTS usuarios;
 CREATE TABLE usuarios (
   id           INTEGER PRIMARY KEY AUTOINCREMENT,
   nombre       TEXT NOT NULL,
-  email        TEXT UNIQUE,              -- clientes (inicio de sesión con código)
+  celular      TEXT UNIQUE,              -- clientes: 9 dígitos, inicio de sesión con celular + PIN
   usuario      TEXT UNIQUE,              -- personal (inicio de sesión con PIN)
-  pin_hash     TEXT,                     -- SHA-256 del PIN del personal
+  pin_hash     TEXT,                     -- PIN (PBKDF2) del personal y de los clientes
   rol          TEXT NOT NULL CHECK (rol IN ('cliente','mozo','cocinero','admin')),
   qr_token     TEXT UNIQUE,              -- lo que contiene el QR del cliente
   activo       INTEGER NOT NULL DEFAULT 1,
   creado_en    TEXT NOT NULL DEFAULT (datetime('now'))
-);
-
--- Códigos de un solo uso para el inicio de sesión del cliente (RF-10)
-CREATE TABLE codigos_acceso (
-  email      TEXT PRIMARY KEY,
-  codigo     TEXT NOT NULL,
-  intentos   INTEGER NOT NULL DEFAULT 0,
-  expira_en  TEXT NOT NULL
 );
 
 -- Carta (RF-01)

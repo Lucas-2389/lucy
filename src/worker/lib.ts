@@ -13,7 +13,6 @@ export interface Bindings {
   FOTOS: R2Bucket;
   SESIONES: KVNamespace;
   ASSETS: Fetcher;
-  MODO_DEMO?: string;
 }
 
 export type AppEnv = { Bindings: Bindings; Variables: { sesion: Sesion } };
@@ -80,11 +79,6 @@ export function codigoQr(nombre: string): string {
   const alfabeto = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
   const r = crypto.getRandomValues(new Uint8Array(6));
   return `ML-${base}-${[...r].map((b) => alfabeto[b % alfabeto.length]).join("")}`;
-}
-
-export function codigoAcceso(): string {
-  const n = crypto.getRandomValues(new Uint32Array(1))[0] % 1_000_000;
-  return n.toString().padStart(6, "0");
 }
 
 export class ErrorApi extends Error {

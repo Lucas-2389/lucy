@@ -26,5 +26,4 @@
       "id": "0735760aa6cb43d884b87e3cd5752f1c"
     }
   ]
-  // MODO_DEMO solo se define en .dev.vars (desarrollo local); nunca en producción
 }
